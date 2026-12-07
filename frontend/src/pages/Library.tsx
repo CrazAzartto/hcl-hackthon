@@ -11,6 +11,7 @@ import { StatusBadge, VersionBadge, VisibilityBadge } from "../components/docs/D
 import { Button, Card, EmptyState, ErrorState, Input, PageHeader, Select, Skeleton } from "../components/ui";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import { formatDate } from "../lib/format";
+import { compareUrl } from "../lib/versions";
 
 const STATUS_OPTIONS = [
   { value: "approved", label: "Approved" },
@@ -35,6 +36,13 @@ export default function LibraryPage() {
   const families = useQuery({ queryKey: queryKeys.families, queryFn: listFamilies });
 
   const familyOptions = (families.data ?? []).map((f) => ({ value: f.family, label: f.family }));
+  // family -> /compare?a=&b= for families with 2+ versions (shown next to the family name)
+  const compareLinks = new Map(
+    (families.data ?? []).flatMap((f) => {
+      const url = compareUrl(f.versions);
+      return url ? [[f.family, url] as const] : [];
+    }),
+  );
   const hasFilters = Boolean(family || status || q);
   const items = docs.data?.items ?? [];
 
@@ -105,7 +113,7 @@ export default function LibraryPage() {
           <p className="mb-2 text-xs text-ink-muted">
             {items.length} document{items.length === 1 ? "" : "s"}
           </p>
-          <DocTable docs={items} />
+          <DocTable docs={items} compareLinks={compareLinks} />
           <DocCards docs={items} />
         </>
       )}
@@ -113,7 +121,7 @@ export default function LibraryPage() {
   );
 }
 
-function DocTable({ docs }: { docs: DocumentOut[] }) {
+function DocTable({ docs, compareLinks }: { docs: DocumentOut[]; compareLinks: Map<string, string> }) {
   return (
     <Card className="hidden overflow-x-auto md:block">
       <table className="w-full text-left text-sm">
@@ -142,7 +150,17 @@ function DocTable({ docs }: { docs: DocumentOut[] }) {
                   <p className="mt-0.5 text-xs text-amber-700">{d.ingest_warnings.length} ingest warning(s)</p>
                 )}
               </td>
-              <td className="px-4 py-3 text-ink-muted">{d.family}</td>
+              <td className="px-4 py-3 text-ink-muted">
+                {d.family}
+                {compareLinks.has(d.family) && (
+                  <Link
+                    to={compareLinks.get(d.family)!}
+                    className="ml-2 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    Compare versions
+                  </Link>
+                )}
+              </td>
               <td className="px-4 py-3"><VersionBadge version={d.version} /></td>
               <td className="px-4 py-3"><StatusBadge status={d.status} /></td>
               <td className="px-4 py-3"><VisibilityBadge visibility={d.visibility} /></td>

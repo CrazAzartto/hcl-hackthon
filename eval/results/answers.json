@@ -1,48 +1,48 @@
 {
-  "run_at": "2026-12-07T08:43:06+00:00",
+  "run_at": "2026-12-07T09:09:13+00:00",
   "embeddings": "off",
   "primary_mode": "extractive",
   "summary": {
-    "citation_correctness": 0.78,
-    "citation_correctness_all": 0.707,
-    "grounded_accuracy": 0.568,
-    "abstention_precision": 0.833,
+    "citation_correctness": 0.881,
+    "citation_correctness_all": 0.81,
+    "grounded_accuracy": 0.705,
+    "abstention_precision": 0.882,
     "abstention_recall": 0.789,
-    "conflict_detection_rate": 0.667,
+    "conflict_detection_rate": 1.0,
     "llm_share": 0.0,
-    "latency_p50_ms": 8,
-    "latency_p95_ms": 13,
+    "latency_p50_ms": 5,
+    "latency_p95_ms": 6,
     "n_questions": 63
   },
   "runs": {
     "extractive": {
-      "citation_correctness": 0.78,
-      "citation_correctness_all": 0.707,
-      "grounded_accuracy": 0.568,
-      "abstention_precision": 0.833,
+      "citation_correctness": 0.881,
+      "citation_correctness_all": 0.81,
+      "grounded_accuracy": 0.705,
+      "abstention_precision": 0.882,
       "abstention_recall": 0.789,
-      "conflict_detection_rate": 0.667,
+      "conflict_detection_rate": 1.0,
       "llm_share": 0.0,
-      "latency_p50_ms": 8,
-      "latency_p95_ms": 13,
+      "latency_p50_ms": 5,
+      "latency_p95_ms": 6,
       "n_questions": 63,
       "n_answerable": 44,
-      "n_answerable_answered": 41,
+      "n_answerable_answered": 42,
       "abstention_counts": {
         "tp": 15,
-        "fp": 3,
+        "fp": 2,
         "fn": 4
       },
-      "unexpected_conflicts": 0,
+      "unexpected_conflicts": 1,
       "by_type": {
         "direct": {
           "n": 25,
-          "answered": 24,
-          "answered_with_conflict": 0,
+          "answered": 23,
+          "answered_with_conflict": 1,
           "abstained": 1,
           "llm": 0,
-          "citation_any": 20,
-          "grounded": 18
+          "citation_any": 22,
+          "grounded": 21
         },
         "version": {
           "n": 8,
@@ -50,17 +50,17 @@
           "answered_with_conflict": 0,
           "abstained": 0,
           "llm": 0,
-          "citation_any": 7,
-          "grounded": 5
+          "citation_any": 8,
+          "grounded": 6
         },
         "conflict": {
           "n": 3,
-          "answered": 1,
-          "answered_with_conflict": 2,
+          "answered": 0,
+          "answered_with_conflict": 3,
           "abstained": 0,
           "llm": 0,
-          "citation_any": 2,
-          "grounded": 2
+          "citation_any": 3,
+          "grounded": 3
         },
         "cross_doc": {
           "n": 3,
@@ -69,15 +69,15 @@
           "abstained": 0,
           "llm": 0,
           "citation_any": 3,
-          "grounded": 0
+          "grounded": 1
         },
         "compare": {
           "n": 5,
           "answered": 3,
-          "answered_with_conflict": 0,
-          "abstained": 2,
+          "answered_with_conflict": 1,
+          "abstained": 1,
           "llm": 0,
-          "citation_any": 0,
+          "citation_any": 1,
           "grounded": 0
         },
         "unanswerable": {
@@ -115,7 +115,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 37,
+          "latency_ms": 19,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -129,7 +129,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "weak_evidence",
-          "latency_ms": 11,
+          "latency_ms": 6,
           "citation_any": null,
           "grounded": false,
           "cited": [
@@ -142,7 +142,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 9,
+          "latency_ms": 5,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -155,7 +155,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 9,
+          "latency_ms": 6,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -169,7 +169,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 9,
+          "latency_ms": 5,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -179,15 +179,15 @@
         {
           "id": "Q06",
           "type": "direct",
-          "status": "answered",
+          "status": "answered_with_conflict",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 9,
-          "citation_any": false,
-          "grounded": false,
+          "latency_ms": 5,
+          "citation_any": true,
+          "grounded": true,
           "cited": [
-            "Remote Work Guidelines v? | 3. Equipment",
-            "Remote Work Guidelines v? | Document header"
+            "Travel Policy v2.0 | 6. Meals and Allowances",
+            "Expense Reimbursement SOP v1.2 | 3. Meal Limits"
           ]
         },
         {
@@ -196,7 +196,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 11,
+          "latency_ms": 6,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -209,7 +209,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 10,
+          "latency_ms": 5,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -226,7 +226,8 @@
           "citation_any": true,
           "grounded": false,
           "cited": [
-            "Expense Reimbursement SOP v1.2 | 6. Audit"
+            "Expense Reimbursement SOP v1.2 | 6. Audit",
+            "Expense Reimbursement SOP v1.2 | 4. Submission Process"
           ]
         },
         {
@@ -235,12 +236,11 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 8,
+          "latency_ms": 5,
           "citation_any": true,
           "grounded": true,
           "cited": [
-            "Information Security Incident Response SOP v1.0 | 5. Post-Incident Review",
-            "Information Security Incident Response SOP v1.0 | 1. Purpose"
+            "Information Security Incident Response SOP v1.0 | 5. Post-Incident Review"
           ]
         },
         {
@@ -249,7 +249,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 8,
+          "latency_ms": 6,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -263,7 +263,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 8,
+          "latency_ms": 5,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -276,7 +276,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 7,
+          "latency_ms": 5,
           "citation_any": false,
           "grounded": false,
           "cited": [
@@ -290,7 +290,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 8,
+          "latency_ms": 5,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -303,7 +303,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 7,
+          "latency_ms": 5,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -317,7 +317,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 9,
+          "latency_ms": 5,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -330,7 +330,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 9,
+          "latency_ms": 4,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -343,7 +343,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 7,
+          "latency_ms": 5,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -356,7 +356,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 7,
+          "latency_ms": 6,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -369,12 +369,11 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 6,
-          "citation_any": false,
-          "grounded": false,
+          "latency_ms": 4,
+          "citation_any": true,
+          "grounded": true,
           "cited": [
-            "Remote Work Guidelines v? | 3. Equipment",
-            "Travel Policy v2.0 | 1. Purpose"
+            "IT Acceptable Use Policy v2.0 | 2. Passwords"
           ]
         },
         {
@@ -383,7 +382,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 8,
+          "latency_ms": 5,
           "citation_any": false,
           "grounded": false,
           "cited": [
@@ -397,7 +396,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 6,
+          "latency_ms": 4,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -411,11 +410,10 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 7,
+          "latency_ms": 6,
           "citation_any": true,
-          "grounded": false,
+          "grounded": true,
           "cited": [
-            "Procurement Policy v2.2 | 3. Quotations",
             "Procurement Policy v2.2 | 2. Approval Thresholds"
           ]
         },
@@ -425,7 +423,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 8,
+          "latency_ms": 4,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -438,7 +436,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 6,
+          "latency_ms": 5,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -452,12 +450,12 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 13,
+          "latency_ms": 5,
           "citation_any": true,
           "grounded": false,
           "cited": [
             "Travel Policy v2.0 | 4. Claims Submission",
-            "Expense Reimbursement SOP v1.2 | 4. Submission Process"
+            "Expense Reimbursement SOP v1.2 | 1. Purpose"
           ]
         },
         {
@@ -466,12 +464,11 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 14,
+          "latency_ms": 6,
           "citation_any": true,
           "grounded": false,
           "cited": [
-            "Travel Policy v2.0 | 4. Claims Submission",
-            "Travel Policy v2.0 | 7. Travel Advances"
+            "Travel Policy v2.0 | 4. Claims Submission"
           ]
         },
         {
@@ -480,11 +477,11 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 9,
-          "citation_any": false,
-          "grounded": false,
+          "latency_ms": 5,
+          "citation_any": true,
+          "grounded": true,
           "cited": [
-            "Travel Policy v2.0 | 1. Purpose"
+            "Travel Policy v2.0 | 5. Exceptions"
           ]
         },
         {
@@ -493,7 +490,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 8,
+          "latency_ms": 6,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -506,7 +503,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 11,
+          "latency_ms": 5,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -520,7 +517,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 12,
+          "latency_ms": 7,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -533,7 +530,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 10,
+          "latency_ms": 5,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -546,7 +543,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 10,
+          "latency_ms": 5,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -559,7 +556,7 @@
           "status": "answered_with_conflict",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 8,
+          "latency_ms": 5,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -571,14 +568,17 @@
         {
           "id": "Q35",
           "type": "conflict",
-          "status": "answered",
+          "status": "answered_with_conflict",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 6,
-          "citation_any": false,
-          "grounded": false,
+          "latency_ms": 2,
+          "citation_any": true,
+          "grounded": true,
           "cited": [
-            "Expense Reimbursement SOP v1.2 | Expense Reimbursement SOP"
+            "Expense Reimbursement SOP v1.2 | 2. Eligible Expenses",
+            "Expense Reimbursement SOP v1.2 | Expense Reimbursement SOP",
+            "Expense Reimbursement SOP v1.2 | 3. Meal Limits",
+            "Travel Policy v2.0 | 6. Meals and Allowances"
           ]
         },
         {
@@ -587,7 +587,7 @@
           "status": "answered_with_conflict",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 9,
+          "latency_ms": 2,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -601,11 +601,12 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 14,
+          "latency_ms": 3,
           "citation_any": true,
-          "grounded": false,
+          "grounded": true,
           "cited": [
-            "Expense Reimbursement SOP v1.2 | 6. Audit"
+            "Expense Reimbursement SOP v1.2 | 6. Audit",
+            "Travel Policy v2.0 | 4. Claims Submission"
           ]
         },
         {
@@ -614,7 +615,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 9,
+          "latency_ms": 3,
           "citation_any": true,
           "grounded": false,
           "cited": [
@@ -627,7 +628,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 10,
+          "latency_ms": 3,
           "citation_any": true,
           "grounded": false,
           "cited": [
@@ -641,7 +642,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 9,
+          "latency_ms": 2,
           "citation_any": false,
           "grounded": false,
           "cited": [
@@ -652,14 +653,16 @@
         {
           "id": "Q41",
           "type": "compare",
-          "status": "abstained",
-          "answer_mode": "abstained",
-          "abstain_reason": "weak_evidence",
-          "latency_ms": 8,
-          "citation_any": null,
+          "status": "answered_with_conflict",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 5,
+          "citation_any": true,
           "grounded": false,
           "cited": [
-            "Remote Work Guidelines v? | 3. Equipment"
+            "Travel Policy v2.0 | 6. Meals and Allowances",
+            "Remote Work Guidelines v? | 3. Equipment",
+            "Expense Reimbursement SOP v1.2 | 3. Meal Limits"
           ]
         },
         {
@@ -668,7 +671,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 7,
+          "latency_ms": 4,
           "citation_any": false,
           "grounded": false,
           "cited": [
@@ -682,7 +685,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 8,
+          "latency_ms": 3,
           "citation_any": false,
           "grounded": false,
           "cited": [
@@ -695,7 +698,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "weak_evidence",
-          "latency_ms": 6,
+          "latency_ms": 2,
           "citation_any": null,
           "grounded": false,
           "cited": [
@@ -708,7 +711,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 8,
+          "latency_ms": 6,
           "citation_any": null,
           "grounded": null,
           "cited": [
@@ -721,7 +724,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 7,
+          "latency_ms": 3,
           "citation_any": null,
           "grounded": null,
           "cited": [
@@ -735,7 +738,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "weak_evidence",
-          "latency_ms": 9,
+          "latency_ms": 5,
           "citation_any": null,
           "grounded": null,
           "cited": [
@@ -748,7 +751,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "weak_evidence",
-          "latency_ms": 7,
+          "latency_ms": 3,
           "citation_any": null,
           "grounded": null,
           "cited": [
@@ -761,7 +764,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 10,
+          "latency_ms": 3,
           "citation_any": null,
           "grounded": null,
           "cited": [
@@ -774,12 +777,12 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 8,
+          "latency_ms": 3,
           "citation_any": null,
           "grounded": null,
           "cited": [
-            "Leave Policy v3.0 | 2. Annual Leave",
-            "Remote Work Guidelines v? | Document header"
+            "Remote Work Guidelines v? | Document header",
+            "Leave Policy v3.0 | Leave Policy"
           ]
         },
         {
@@ -788,7 +791,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "weak_evidence",
-          "latency_ms": 7,
+          "latency_ms": 3,
           "citation_any": null,
           "grounded": null,
           "cited": [
@@ -801,7 +804,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "weak_evidence",
-          "latency_ms": 7,
+          "latency_ms": 3,
           "citation_any": null,
           "grounded": null,
           "cited": [
@@ -814,7 +817,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "weak_evidence",
-          "latency_ms": 6,
+          "latency_ms": 3,
           "citation_any": null,
           "grounded": null,
           "cited": [
@@ -827,11 +830,11 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "weak_evidence",
-          "latency_ms": 7,
+          "latency_ms": 3,
           "citation_any": null,
           "grounded": null,
           "cited": [
-            "Expense Reimbursement SOP v1.2 | 3. Meal Limits"
+            "Leave Policy v3.0 | 1. Purpose"
           ]
         },
         {
@@ -840,7 +843,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "ambiguous_question",
-          "latency_ms": 6,
+          "latency_ms": 2,
           "citation_any": null,
           "grounded": null,
           "cited": []
@@ -851,7 +854,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "ambiguous_question",
-          "latency_ms": 10,
+          "latency_ms": 3,
           "citation_any": null,
           "grounded": null,
           "cited": []
@@ -862,7 +865,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "ambiguous_question",
-          "latency_ms": 8,
+          "latency_ms": 2,
           "citation_any": null,
           "grounded": null,
           "cited": []
@@ -873,7 +876,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "ambiguous_question",
-          "latency_ms": 8,
+          "latency_ms": 2,
           "citation_any": null,
           "grounded": null,
           "cited": []
@@ -884,7 +887,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "ambiguous_question",
-          "latency_ms": 6,
+          "latency_ms": 2,
           "citation_any": null,
           "grounded": null,
           "cited": []
@@ -895,7 +898,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "ambiguous_question",
-          "latency_ms": 8,
+          "latency_ms": 4,
           "citation_any": null,
           "grounded": null,
           "cited": []
@@ -906,7 +909,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "restricted_only",
-          "latency_ms": 10,
+          "latency_ms": 5,
           "citation_any": null,
           "grounded": null,
           "cited": []
@@ -917,7 +920,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "restricted_only",
-          "latency_ms": 7,
+          "latency_ms": 3,
           "citation_any": null,
           "grounded": null,
           "cited": []
@@ -928,7 +931,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "restricted_only",
-          "latency_ms": 10,
+          "latency_ms": 3,
           "citation_any": null,
           "grounded": null,
           "cited": []
@@ -936,5 +939,8 @@
       ]
     },
     "llm": null
+  },
+  "skipped": {
+    "llm": "GROQ_API_KEY is not set; set it in the environment to evaluate LLM answers (not faked)."
   }
 }

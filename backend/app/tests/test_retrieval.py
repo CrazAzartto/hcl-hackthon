@@ -64,3 +64,11 @@ def test_doc_ids_filter_and_empty_query_handling(client, emp, docs):
 def test_restricted_doc_id_filter_does_not_bypass_access(client, emp, docs):
     passages = search(client, emp, "zorblax escalation", doc_ids=[docs["secret.txt"]])["passages"]
     assert passages == []
+
+
+def test_tokenize_folds_plurals_but_keeps_numbers():
+    from app.services.bm25_index import tokenize
+    assert tokenize("Meals and Allowances") == tokenize("meal and allowance")
+    assert tokenize("policies") == ["policy"]
+    assert tokenize("INR 2,000 per 15 days") == ["inr", "2000", "per", "15", "day"]
+    assert tokenize("process access") == ["process", "access"]  # "-ss" endings are not plurals

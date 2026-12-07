@@ -24,9 +24,20 @@ _index: "ChunkIndex | None" = None
 
 
 def tokenize(text: str) -> list[str]:
-    """Lowercase, alphanumeric tokens; numbers kept whole ("2,000" -> "2000", "1.5"); stop words removed."""
+    """Lowercase, alphanumeric tokens; numbers kept whole ("2,000" -> "2000", "1.5"); stop words removed;
+    plurals folded ("meals" -> "meal", "policies" -> "policy") so a question's "meal" matches "Meals"."""
     tokens = [t.replace(",", "") for t in _TOKEN.findall(text.lower())]
-    return [t for t in tokens if t not in _STOP]
+    return [_fold(t) for t in tokens if t not in _STOP]
+
+
+def _fold(token: str) -> str:
+    if token[0].isdigit():
+        return token
+    if len(token) > 4 and token.endswith("ies"):
+        return token[:-3] + "y"
+    if len(token) > 3 and token.endswith("s") and not token.endswith("ss"):
+        return token[:-1]
+    return token
 
 
 class ChunkIndex:

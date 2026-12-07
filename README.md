@@ -122,13 +122,15 @@ secrets only in `.env` (never committed), and a uniform error format `{"error": 
 
 ## Results
 
-- **118** automated backend tests (`python -m pytest -q`).
-- **Retrieval**, on 44 answerable labelled questions (`data/eval_questions.csv`): recall@1 0.795,
-  recall@5 1.0, MRR 0.874, and no outdated version ranked above the current one.
+- **147** automated backend tests (`python -m pytest -q`).
+- **Retrieval**, on 44 answerable labelled questions (`data/eval_questions.csv`): recall@1 0.886,
+  recall@5 1.0, MRR 0.93 locally with embeddings; recall@1 0.841, recall@5 0.977, MRR 0.898 with
+  BM25 only (as deployed). No outdated version ranked above the current one.
 - **Leakage:** 0 leaks in 20 checks of employee questions that only restricted documents can answer.
+- **Answers** (`eval/eval_answers.py`, BM25 only, no LLM): citation correctness 0.88, conflict
+  detection 3/3, abstention precision 0.88 and recall 0.79.
 
-These numbers are from a local run with embeddings. The deployed API uses BM25 only (see
-[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
+The deployed API uses BM25 only (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
 ## Tech stack
 
