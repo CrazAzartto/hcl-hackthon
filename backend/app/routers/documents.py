@@ -2,15 +2,21 @@
 
 S0: read endpoints work on whatever is in the DB; upload/patch/delete land in S2/S8.
 """
-from fastapi import APIRouter, Depends, Query
+from datetime import date
+from typing import Literal
+
+from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
 from sqlalchemy.orm import Session
 
 from app.auth import get_current_user, require_role
+from app.config import settings
 from app.db import get_db
 from app.errors import ApiError, Forbidden, NotFound
-from app.models import Chunk, Document, User
-from app.schemas import ChunkList, ChunkOut, DocumentDetail, DocumentList, DocumentOut, FamilyOut, FamilyVersion, SectionInfo
+from app.models import Document, User
+from app.schemas import (ChunkList, ChunkOut, DocumentCreated, DocumentDetail, DocumentList, FamilyOut,
+                         FamilyVersion, SectionInfo)
 from app.services.access import allowed_visibilities, can_view
+from app.services.ingest import IngestMeta, ingest_bytes
 
 router = APIRouter(tags=["documents"])
 
@@ -29,14 +35,27 @@ def get_visible_doc(db: Session, doc_id: int, user: User) -> Document:
     if doc is None:
         raise NotFound("document")
     if not can_view(user, doc.visibility):
-        # Same 404 as a missing doc would leak existence; 403 is what the contract asks for.
         raise Forbidden()
     return doc
 
 
-@router.post("/documents", status_code=201)
-def upload_document(user: User = Depends(require_role("admin"))):
-    raise ApiError(501, "NOT_IMPLEMENTED", "upload lands in S2")
+@router.post("/documents", status_code=201, response_model=DocumentCreated)
+async def upload_document(
+    file: UploadFile = File(...),
+    title: str = Form(..., min_length=1, max_length=200),
+    family: str = Form(..., min_length=1, max_length=200),
+    version: str | None = Form(default=None, max_length=32),
+    effective_date: date | None = Form(default=None),
+    status: Literal["approved", "draft", "superseded"] = Form(default="approved"),
+    visibility: Literal["public", "internal", "restricted"] = Form(default="internal"),
+    db: Session = Depends(get_db),
+    user: User = Depends(require_role("admin")),
+):
+    data = await file.read(settings.max_upload_mb * 1024 * 1024 + 1)
+    meta = IngestMeta(title=title.strip(), family=family.strip(), version=(version or "").strip() or None,
+                      effective_date=effective_date, status=status, visibility=visibility)
+    result = ingest_bytes(db, data, file.filename or "upload", meta, user.id)
+    return {**to_out(result.document), "sections": result.sections, "superseded_doc_ids": result.superseded_doc_ids}
 
 
 @router.get("/documents", response_model=DocumentList)

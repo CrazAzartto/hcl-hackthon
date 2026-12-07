@@ -1,0 +1,110 @@
+[
+  {
+    "file": "travel_policy_v1.pdf",
+    "title": "Travel Policy",
+    "family": "Travel Policy",
+    "version": "1.0",
+    "effective_date": "2023-01-01",
+    "status": "superseded",
+    "visibility": "internal"
+  },
+  {
+    "file": "travel_policy_v2.pdf",
+    "title": "Travel Policy",
+    "family": "Travel Policy",
+    "version": "2.0",
+    "effective_date": "2025-04-01",
+    "status": "approved",
+    "visibility": "internal"
+  },
+  {
+    "file": "expense_reimbursement_sop.docx",
+    "title": "Expense Reimbursement SOP",
+    "family": "Expense Reimbursement SOP",
+    "version": "1.2",
+    "effective_date": "2024-07-01",
+    "status": "approved",
+    "visibility": "internal"
+  },
+  {
+    "file": "leave_policy_v3.docx",
+    "title": "Leave Policy",
+    "family": "Leave Policy",
+    "version": "3.0",
+    "effective_date": "2025-01-01",
+    "status": "approved",
+    "visibility": "public"
+  },
+  {
+    "file": "leave_policy_v4.docx",
+    "title": "Leave Policy",
+    "family": "Leave Policy",
+    "version": "4.0",
+    "effective_date": "2027-01-01",
+    "status": "approved",
+    "visibility": "public"
+  },
+  {
+    "file": "remote_work_guidelines.txt",
+    "title": "Remote Work Guidelines",
+    "family": "Remote Work Guidelines",
+    "version": null,
+    "effective_date": null,
+    "status": "unknown",
+    "visibility": "public"
+  },
+  {
+    "file": "code_of_conduct.pdf",
+    "title": "Code of Conduct",
+    "family": "Code of Conduct",
+    "version": "4.1",
+    "effective_date": "2024-10-01",
+    "status": "approved",
+    "visibility": "public"
+  },
+  {
+    "file": "it_acceptable_use_policy.docx",
+    "title": "IT Acceptable Use Policy",
+    "family": "IT Acceptable Use Policy",
+    "version": "2.0",
+    "effective_date": "2025-02-15",
+    "status": "approved",
+    "visibility": "internal"
+  },
+  {
+    "file": "data_protection_policy.pdf",
+    "title": "Data Protection and Privacy Policy",
+    "family": "Data Protection and Privacy Policy",
+    "version": "1.5",
+    "effective_date": "2025-03-01",
+    "status": "approved",
+    "visibility": "internal"
+  },
+  {
+    "file": "incident_response_sop.pdf",
+    "title": "Information Security Incident Response SOP",
+    "family": "Information Security Incident Response SOP",
+    "version": "1.0",
+    "effective_date": "2025-05-01",
+    "status": "approved",
+    "visibility": "restricted"
+  },
+  {
+    "file": "whistleblower_investigation_procedure.docx",
+    "title": "Whistleblower Investigation Procedure",
+    "family": "Whistleblower Investigation Procedure",
+    "version": "1.0",
+    "effective_date": "2024-11-01",
+    "status": "approved",
+    "visibility": "restricted"
+  },
+  {
+    "file": "procurement_policy.pdf",
+    "title": "Procurement Policy",
+    "family": "Procurement Policy",
+    "version": "2.2",
+    "effective_date": "2025-06-01",
+    "status": "approved",
+    "visibility": "internal"
+  }
+]

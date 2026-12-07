@@ -41,7 +41,7 @@ export interface Health {
   status: "ok" | string;
   db: "ok" | string;
   llm: "configured" | "disabled";
-  embedding_model: "loaded" | "fallback";
+  embedding_model: "loaded" | "fallback" | "not_loaded";
   documents: number;
   chunks: number;
 }

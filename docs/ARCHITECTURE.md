@@ -350,8 +350,8 @@ Rules: if the new doc is approved **and already effective (effective_date ≤ to
 7. Supersede: only when the new doc is approved and `effective_date ≤ today`: same `family`, approved, older effective date → mark old `superseded`. Future-dated versions never supersede the current one.
 
 ### 7.2 Retrieval (Sunny, FR-02/04/07)
-1. **Access filter first**: candidate chunks = docs whose `visibility ∈ allowed_visibilities(user)`. Restricted chunks never enter scoring, prompt, response or log text. Count of filtered *relevant* restricted chunks (BM25 > 0) is returned as a number for the `restricted_only` abstention.
-2. BM25 top-20 + cosine top-20 → **RRF**: `score = Σ 1/(60 + rank)` → top-k (8).
+1. **Access filter first**: candidate chunks = docs whose `visibility ∈ allowed_visibilities(user)`. Restricted chunks never enter scoring, prompt, response or log text. Count of filtered *relevant* restricted chunks is returned as a number for the `restricted_only` abstention — a hidden chunk counts when its BM25 score is > 0 **and ≥ the best visible chunk's BM25 score** (otherwise generic words like "policy" would make every question look restricted).
+2. BM25 top-20 + cosine top-20 → **RRF**: `score = Σ 1/(60 + rank)` → top-k (8). When `include_superseded` is false, the top-k is filled with non-superseded passages and up to 3 superseded passages that outranked the last current one are **appended after them** (ranks k+1…) so the resolver can write the `newer_version_exists` note and then drop them.
 3. **Version resolver**: group passages by family; prefer `approved` + `effective_date ≤ today` + latest; superseded passages are dropped unless `include_superseded` (compare) but produce a `newer_version_exists` note; `unknown` status → `unknown_version` note; future effective date → `not_yet_effective`.
 4. **Conflict detector** (simple, explainable): among top-5 passages from **different** current documents with cosine ≥ 0.6 to each other, extract numbers + units (`\d+ (days|hours|%|₹|INR|USD)`) — same unit, different value → `conflict` note.
 
