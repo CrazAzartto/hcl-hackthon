@@ -1,4 +1,4 @@
-"""Application settings, read from environment variables / backend/.env."""
+"""Application settings, read from environment variables / backend/.env. Owner: Monika (Member 1 – Backend & System Integration)."""
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 

@@ -1,3 +1,4 @@
+// Owner: Satya (Member 5 – Frontend, Evaluation & Documentation)
 import clsx from "clsx";
 
 export function Skeleton({ className }: { className?: string }) {

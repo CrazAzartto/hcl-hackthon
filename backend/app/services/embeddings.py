@@ -1,4 +1,4 @@
-"""Sentence embeddings with all-MiniLM-L6-v2 (local, free, 384-d).
+"""Sentence embeddings with all-MiniLM-L6-v2 (local, free, 384-d). Owner: Sunny (Member 3 – RAG & AI Question Answering).
 
 The model is loaded once (lazy singleton). If it can't load (no internet on first
 run, or DISABLE_EMBEDDINGS=true) we fall back to BM25-only retrieval and

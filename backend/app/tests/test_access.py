@@ -1,4 +1,4 @@
-"""FR-07: restricted documents never reach an employee — list, detail, chunks, sections, search."""
+"""FR-07: restricted documents never reach an employee — list, detail, chunks, sections, search. Owner: Nisarg (Member 4 – Version Management & Compliance)."""
 import pytest
 
 from app.tests.conftest import login

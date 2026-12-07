@@ -1,3 +1,4 @@
+// Owner: Satya (Member 5 – Frontend, Evaluation & Documentation)
 // Shows a document's chunks grouped by section. The chunk in `highlightId` (from ?chunk=ID,
 // used by citation links) gets an indigo highlight and is scrolled into view.
 import clsx from "clsx";

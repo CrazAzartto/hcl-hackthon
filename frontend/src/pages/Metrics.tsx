@@ -1,3 +1,4 @@
+// Owner: Satya (Member 5 – Frontend, Evaluation & Documentation)
 // Placeholder (S0). Replaced by the page owner.
 import { BarChart3 } from "lucide-react";
 import { EmptyState, PageHeader } from "../components/ui";

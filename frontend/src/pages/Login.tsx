@@ -1,4 +1,4 @@
-// Sign-in page. Owner: Monika (auth moved from Sunny, see ARCHITECTURE §4).
+// Sign-in page. Owner: Satya (Member 5 – Frontend, Evaluation & Documentation).
 import { AlertCircle, Eye, EyeOff, FileSearch, Info, LogIn, ShieldCheck } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";

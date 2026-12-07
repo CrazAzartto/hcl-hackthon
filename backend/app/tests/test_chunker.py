@@ -1,3 +1,4 @@
+"""Owner: Gayathri (Member 2 – Document Processing & Ingestion)."""
 from app.services.chunker import MAX_CHARS, OVERLAP_CHARS, chunk_sections, split_text
 from app.services.sections import DetectedSection
 

@@ -1,4 +1,4 @@
-"""Uniform error shape (ARCHITECTURE.md §6):
+"""Uniform error shape (ARCHITECTURE.md §6): Owner: Monika (Member 1 – Backend & System Integration).
 {"error": {"code": "...", "message": "...", "details": [...]}}
 """
 import logging

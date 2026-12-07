@@ -1,4 +1,4 @@
-"""PolicyLens API — FastAPI modular monolith. Run: uvicorn app.main:app --reload (from backend/)."""
+"""PolicyLens API — FastAPI modular monolith. Run: uvicorn app.main:app --reload (from backend/). Owner: Monika (Member 1 – Backend & System Integration)."""
 import logging
 from contextlib import asynccontextmanager
 

@@ -1,4 +1,4 @@
-"""Audit log + feedback endpoints (§6.12–6.14). Owner: Monika. S0: 501 placeholders."""
+"""Audit log + feedback endpoints (§6.12–6.14). Owner: Nisarg (Member 4 – Version Management & Compliance). S0: 501 placeholders."""
 from fastapi import APIRouter, Depends
 
 from app.auth import get_current_user, require_role

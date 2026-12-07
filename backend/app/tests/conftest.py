@@ -1,4 +1,4 @@
-"""Shared test setup: temp SQLite DB, no embedding model download, no LLM key."""
+"""Shared test setup: temp SQLite DB, no embedding model download, no LLM key. Owner: Monika (Member 1 – Backend & System Integration)."""
 import os
 import tempfile
 

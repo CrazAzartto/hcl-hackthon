@@ -1,4 +1,4 @@
-"""Grounded question answering (FR-03/06). Owner: Monika.
+"""Grounded question answering (FR-03/06). Owner: Sunny (Member 3 – RAG & AI Question Answering).
 
 S0 STUB — abstains with no passages, otherwise quotes passage 1 (extractive).
 Monika replaces the body (evidence gate → LLM → citation validator → extractive fallback).

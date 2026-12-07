@@ -1,4 +1,4 @@
-"""S0 smoke tests: app boots, auth works, error shape is uniform, /ask runs end to end."""
+"""S0 smoke tests: app boots, auth works, error shape is uniform, /ask runs end to end. Owner: Monika (Member 1 – Backend & System Integration)."""
 
 
 def test_health(client):

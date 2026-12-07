@@ -1,4 +1,4 @@
-"""Document ingestion pipeline (ARCHITECTURE §7.1). Owner: Sunny.
+"""Document ingestion pipeline (ARCHITECTURE §7.1). Owner: Gayathri (Member 2 – Document Processing & Ingestion).
 
 validate → duplicate check → store file → extract text → metadata → sections → chunks
 → embeddings → save → supersede older versions → refresh BM25 index.
