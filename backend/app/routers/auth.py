@@ -1,4 +1,4 @@
-"""POST /api/auth/login, GET /api/auth/me. Owner: Monika (see ARCHITECTURE §4)."""
+"""POST /api/auth/login, GET /api/auth/me. Owner: Monika (Member 1 – Backend & System Integration)."""
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.orm import Session
 

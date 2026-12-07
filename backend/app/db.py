@@ -1,4 +1,4 @@
-"""Database engine + session. SQLite for the demo; set DATABASE_URL for PostgreSQL."""
+"""Database engine + session. SQLite for the demo; set DATABASE_URL for PostgreSQL. Owner: Monika (Member 1 – Backend & System Integration)."""
 from collections.abc import Iterator
 
 from sqlalchemy import create_engine

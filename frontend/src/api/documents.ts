@@ -1,3 +1,4 @@
+// Owner: Satya (Member 5 – Frontend, Evaluation & Documentation)
 // Typed calls for auth + documents (ARCHITECTURE §6.1–6.8). All go through client.ts.
 import { get, post, postForm, qs } from "./client";
 import type {

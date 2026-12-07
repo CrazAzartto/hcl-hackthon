@@ -1,4 +1,4 @@
-"""Retrieval + leakage evaluation (FR-07, FR-09). Owner: Sunny.
+"""Retrieval + leakage evaluation (FR-07, FR-09). Owner: Satya (Member 5 – Frontend, Evaluation & Documentation).
 
 Runs in-process against the seeded database (no server needed):
     cd backend && python ../eval/eval_retrieval.py

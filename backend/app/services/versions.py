@@ -1,4 +1,4 @@
-"""Version resolver + conflict detector (FR-04, ARCHITECTURE §7.2 steps 3–4). Owner: Sunny.
+"""Version resolver + conflict detector (FR-04, ARCHITECTURE §7.2 steps 3–4). Owner: Nisarg (Member 4 – Version Management & Compliance).
 
 resolve(passages) does three things, in order:
   1. Version choice per policy family: a passage from a superseded or not-yet-effective version is

@@ -1,3 +1,4 @@
+// Owner: Satya (Member 5 – Frontend, Evaluation & Documentation)
 // App frame: left sidebar navigation + top bar (user, role, LLM status, logout).
 import { useQuery } from "@tanstack/react-query";
 import clsx from "clsx";

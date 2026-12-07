@@ -1,3 +1,4 @@
+// Owner: Satya (Member 5 – Frontend, Evaluation & Documentation)
 // TypeScript mirror of docs/ARCHITECTURE.md §6 (API contract).
 // Change only together with the contract.
 

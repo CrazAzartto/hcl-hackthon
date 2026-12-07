@@ -1,4 +1,4 @@
-"""Generate the synthetic policy corpus (ARCHITECTURE.md §9) into data/corpus/.
+"""Generate the synthetic policy corpus (ARCHITECTURE.md §9) into data/corpus/. Owner: Satya (Member 5 – Frontend, Evaluation & Documentation).
 
 Run from the repo root:  python data/make_corpus.py
 Needs: fpdf2, python-docx (both in backend/requirements.txt).

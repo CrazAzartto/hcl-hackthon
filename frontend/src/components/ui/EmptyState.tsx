@@ -1,3 +1,4 @@
+// Owner: Satya (Member 5 – Frontend, Evaluation & Documentation)
 import { Inbox, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 

@@ -1,4 +1,4 @@
-"""Document library endpoints (ARCHITECTURE §6.3–6.8). Owner: Sunny.
+"""Document library endpoints (ARCHITECTURE §6.3–6.8). Owner: Gayathri (Member 2 – Document Processing & Ingestion).
 
 S0: read endpoints work on whatever is in the DB; upload/patch/delete land in S2/S8.
 """

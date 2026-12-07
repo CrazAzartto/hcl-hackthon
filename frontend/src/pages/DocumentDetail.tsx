@@ -1,3 +1,4 @@
+// Owner: Satya (Member 5 – Frontend, Evaluation & Documentation)
 // /documents/:id — metadata header, section outline (left) and passages (right).
 // ?chunk=ID highlights one passage; citation chips on the Ask page link here.
 import { useQuery } from "@tanstack/react-query";

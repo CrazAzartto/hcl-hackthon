@@ -1,4 +1,4 @@
-"""S8: PATCH / DELETE documents (admin) and the effect on search."""
+"""S8: PATCH / DELETE documents (admin) and the effect on search. Owner: Gayathri (Member 2 – Document Processing & Ingestion)."""
 from app.tests.test_ingest import upload
 
 DOC = b"Parking Rules\nVersion: 1.0\nEffective Date: 2025-01-01\n\n1. Spaces\nFlarnpark spaces are assigned monthly.\n"

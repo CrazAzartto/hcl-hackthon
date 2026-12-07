@@ -1,4 +1,4 @@
-"""Auth flow: login, token validation, role guards, brute-force throttling. Owner: Monika."""
+"""Auth flow: login, token validation, role guards, brute-force throttling. Owner: Monika (Member 1 – Backend & System Integration)."""
 from datetime import datetime, timedelta, timezone
 
 import jwt

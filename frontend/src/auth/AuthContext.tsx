@@ -1,4 +1,4 @@
-// Who is logged in. Owner: Monika (auth moved from Sunny, see ARCHITECTURE §4).
+// Who is logged in. Owner: Satya (Member 5 – Frontend, Evaluation & Documentation).
 //
 // Flow:
 //   Login page → POST /auth/login → signIn() stores token + user in sessionStorage

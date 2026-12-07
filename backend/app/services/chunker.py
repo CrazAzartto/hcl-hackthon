@@ -1,4 +1,4 @@
-"""Section-aware chunking (ARCHITECTURE §7.1 step 5). Owner: Sunny.
+"""Section-aware chunking (ARCHITECTURE §7.1 step 5). Owner: Gayathri (Member 2 – Document Processing & Ingestion).
 
 One chunk per section. Sections longer than MAX_CHARS are split on sentence boundaries, and each
 new piece starts with up to OVERLAP_CHARS of the previous piece's last sentences, so a clause cut at

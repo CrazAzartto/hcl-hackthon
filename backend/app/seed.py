@@ -1,4 +1,4 @@
-"""Reset the database, create demo users and ingest the corpus. Run from backend/: python -m app.seed
+"""Reset the database, create demo users and ingest the corpus. Run from backend/: python -m app.seed Owner: Monika (Member 1 – Backend & System Integration).
 
 Corpus: data/corpus/ + data/corpus_manifest.json — our 12 synthetic docs (ARCHITECTURE §9: versions,
 conflict, restricted, injection, unknown version, future-dated version). Generate it first with

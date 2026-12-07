@@ -1,4 +1,4 @@
-"""Hybrid retrieval: ranking, access filter before scoring, superseded handling. BM25-only in tests."""
+"""Hybrid retrieval: ranking, access filter before scoring, superseded handling. BM25-only in tests. Owner: Sunny (Member 3 – RAG & AI Question Answering)."""
 import pytest
 
 from app.tests.test_ingest import upload

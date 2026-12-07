@@ -1,4 +1,4 @@
-"""GET /api/metrics (§6.15). Owner: Monika. S0: 501 placeholder."""
+"""GET /api/metrics (§6.15). Owner: Satya (Member 5 – Frontend, Evaluation & Documentation). S0: 501 placeholder."""
 from fastapi import APIRouter, Depends
 
 from app.auth import require_role

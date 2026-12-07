@@ -1,4 +1,4 @@
-"""POST /api/ask (§6.10). Owner: Monika — S0 wiring by Sunny so /ask works end to end on stubs."""
+"""POST /api/ask (§6.10). Owner: Sunny (Member 3 – RAG & AI Question Answering)."""
 import time
 
 from fastapi import APIRouter, Depends

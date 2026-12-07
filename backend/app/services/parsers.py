@@ -1,4 +1,4 @@
-"""Text extraction for PDF / DOCX / TXT (FR-01). Owner: Sunny.
+"""Text extraction for PDF / DOCX / TXT (FR-01). Owner: Gayathri (Member 2 – Document Processing & Ingestion).
 
 Output is a flat list of Line objects. Each line keeps:
   - page: page number for PDFs (1-based), None for DOCX/TXT (they have no fixed pages)

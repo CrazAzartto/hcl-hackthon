@@ -1,3 +1,4 @@
+// Owner: Satya (Member 5 – Frontend, Evaluation & Documentation)
 // Small badges used wherever a document is shown (library, upload result, detail, versions).
 import { Globe, Lock, Users } from "lucide-react";
 import type { DocStatus, Visibility } from "../../api/types";
