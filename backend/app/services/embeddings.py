@@ -1,4 +1,4 @@
-"""Sentence embeddings with all-MiniLM-L6-v2 (local, free, 384-d).
+"""Sentence embeddings with all-MiniLM-L6-v2 (local, free, 384-d). Owner: Sunny (Member 3 – RAG & AI Question Answering).
 
 The model is loaded once (lazy singleton). If it can't load (no internet on first
 run, or DISABLE_EMBEDDINGS=true) we fall back to BM25-only retrieval and
@@ -30,7 +30,11 @@ def _load():
         try:
             from sentence_transformers import SentenceTransformer
 
-            _model = SentenceTransformer(settings.embedding_model, cache_folder=settings.models_cache, device="cpu")
+            try:  # cached copy first: no network round-trips, works offline at the demo
+                _model = SentenceTransformer(settings.embedding_model, cache_folder=settings.models_cache,
+                                             device="cpu", local_files_only=True)
+            except Exception:  # noqa: BLE001 — first run: download once into models_cache
+                _model = SentenceTransformer(settings.embedding_model, cache_folder=settings.models_cache, device="cpu")
             _state = "loaded"
         except Exception:  # noqa: BLE001 — any failure means "run without embeddings"
             log.exception("could not load embedding model — using BM25-only retrieval")

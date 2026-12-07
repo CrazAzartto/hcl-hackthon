@@ -1,4 +1,4 @@
-"""Audit log of questions, passages, answers and citations (FR-08, ARCHITECTURE §7.5). Owner: Monika.
+"""Audit log of questions, passages, answers and citations (FR-08, ARCHITECTURE §7.5). Owner: Nisarg (Member 4 – Version Management & Compliance).
 
 One call writes three tables in one transaction:
   queries         — question, answer, mode, status, reason, confidence, version notes, latency, model

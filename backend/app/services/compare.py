@@ -1,4 +1,4 @@
-"""Clause comparison (FR-05). Owner: Monika.
+"""Clause comparison (FR-05). Owner: Nisarg (Member 4 – Version Management & Compliance).
 
 S0 STUB — returns an empty comparison. Keep the signature exactly (ARCHITECTURE §4.1).
 """

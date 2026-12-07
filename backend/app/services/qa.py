@@ -1,4 +1,4 @@
-"""Grounded question answering (FR-03/06, ARCHITECTURE §7.3). Owner: Monika.
+"""Grounded question answering (FR-03/06, ARCHITECTURE §7.3). Owner: Sunny (Member 3 – RAG & AI Question Answering).
 
 answer() pipeline:
   1. Evidence gate (abstain.gate)            → abstain early with a reason the user can act on.

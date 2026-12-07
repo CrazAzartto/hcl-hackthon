@@ -1,4 +1,4 @@
-"""POST /api/search — retrieval only, for evaluation and debugging (§6.9). Owner: Sunny."""
+"""POST /api/search — retrieval only, for evaluation and debugging (§6.9). Owner: Sunny (Member 3 – RAG & AI Question Answering)."""
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 

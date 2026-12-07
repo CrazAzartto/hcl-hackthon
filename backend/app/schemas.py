@@ -1,4 +1,4 @@
-"""Pydantic request/response models — ARCHITECTURE.md §6 (API contract)."""
+"""Pydantic request/response models — ARCHITECTURE.md §6 (API contract). Owner: Monika (Member 1 – Backend & System Integration)."""
 from datetime import date, datetime
 from typing import Literal
 

@@ -1,4 +1,4 @@
-"""Evidence gate — decide to abstain BEFORE calling the LLM (FR-06, ARCHITECTURE §7.3 step 1). Owner: Monika.
+"""Evidence gate — decide to abstain BEFORE calling the LLM (FR-06, ARCHITECTURE §7.3 step 1). Owner: Sunny (Member 3 – RAG & AI Question Answering).
 
 Why a gate before the LLM? An LLM given weak passages tends to "helpfully" answer anyway. Refusing
 early, with a reason the user can act on, is safer for compliance than a confident wrong answer.

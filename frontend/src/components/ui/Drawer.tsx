@@ -1,3 +1,4 @@
+// Owner: Satya (Member 5 – Frontend, Evaluation & Documentation)
 import { X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 

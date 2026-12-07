@@ -1,4 +1,4 @@
-"""Citation validator for LLM answers (ARCHITECTURE §7.3 step 3). Owner: Monika.
+"""Citation validator for LLM answers (ARCHITECTURE §7.3 step 3). Owner: Sunny (Member 3 – RAG & AI Question Answering).
 
 The LLM is told to end every sentence with [S#]. We do NOT trust that it did so correctly:
   - a sentence with no marker is dropped (an unsupported claim);

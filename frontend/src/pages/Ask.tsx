@@ -1,3 +1,4 @@
+// Owner: Satya (Member 5 – Frontend, Evaluation & Documentation)
 // Ask page (M3, the hero screen): question → POST /ask → grounded answer with citations,
 // or a clear refusal. Past questions of this session stay in memory in the left rail.
 import clsx from "clsx";

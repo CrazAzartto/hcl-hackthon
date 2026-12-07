@@ -1,4 +1,4 @@
-"""Document-level access control (FR-07). Applied BEFORE retrieval."""
+"""Document-level access control (FR-07). Applied BEFORE retrieval. Owner: Nisarg (Member 4 – Version Management & Compliance)."""
 from app.models import User
 
 _VISIBLE = {

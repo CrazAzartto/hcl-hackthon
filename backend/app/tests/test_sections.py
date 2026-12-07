@@ -1,3 +1,4 @@
+"""Owner: Gayathri (Member 2 – Document Processing & Ingestion)."""
 from app.services.parsers import Line, parse_txt
 from app.services.sections import PREAMBLE, detect_sections, heading_number
 

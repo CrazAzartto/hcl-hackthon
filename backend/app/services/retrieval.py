@@ -1,4 +1,4 @@
-"""Hybrid retrieval: BM25 + MiniLM cosine, fused with Reciprocal Rank Fusion (ARCHITECTURE §7.2). Owner: Sunny.
+"""Hybrid retrieval: BM25 + MiniLM cosine, fused with Reciprocal Rank Fusion (ARCHITECTURE §7.2). Owner: Sunny (Member 3 – RAG & AI Question Answering).
 
 Order of operations (the order is the security guarantee):
   1. Access filter FIRST: only chunks from documents whose visibility the user may see become

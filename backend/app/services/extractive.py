@@ -1,4 +1,4 @@
-"""Extractive answerer — the no-LLM fallback (ARCHITECTURE §7.3 step 4). Owner: Monika.
+"""Extractive answerer — the no-LLM fallback (ARCHITECTURE §7.3 step 4). Owner: Sunny (Member 3 – RAG & AI Question Answering).
 
 Used when there is no API key, the LLM times out / is rate limited, or its answer had no valid
 citation. It cannot hallucinate: it returns 1–2 sentences copied VERBATIM from the top passages,

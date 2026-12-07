@@ -1,4 +1,4 @@
-"""Upload API: happy path, duplicate 409, bad files 422, role 403, supersede rule, unknown version."""
+"""Upload API: happy path, duplicate 409, bad files 422, role 403, supersede rule, unknown version. Owner: Gayathri (Member 2 – Document Processing & Ingestion)."""
 import io
 
 from docx import Document as DocxDocument

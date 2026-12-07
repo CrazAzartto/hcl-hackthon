@@ -1,4 +1,4 @@
-"""Text extraction for PDF / DOCX / TXT (FR-01). Owner: Sunny.
+"""Text extraction for PDF / DOCX / TXT (FR-01). Owner: Gayathri (Member 2 – Document Processing & Ingestion).
 
 Output is a flat list of Line objects. Each line keeps:
   - page: page number for PDFs (1-based), None for DOCX/TXT (they have no fixed pages)
@@ -10,6 +10,7 @@ import re
 from dataclasses import dataclass
 
 from docx import Document as DocxDocument
+from docx.table import Table
 from pypdf import PdfReader
 
 
@@ -41,18 +42,20 @@ def parse_pdf(data: bytes) -> list[Line]:
 def parse_docx(data: bytes) -> list[Line]:
     doc = DocxDocument(io.BytesIO(data))
     lines: list[Line] = []
-    for para in doc.paragraphs:
-        text = _clean(para.text)
+    # Paragraphs and tables in the order they appear, so a table stays in the section that holds it.
+    for block in doc.iter_inner_content():
+        if isinstance(block, Table):  # one line per row, cells joined with " | "
+            for row in block.rows:
+                text = _clean(" | ".join(cell.text for cell in row.cells))
+                if text:
+                    lines.append(Line(text, None, False))
+            continue
+        text = _clean(block.text)
         if not text:
             continue
-        style = (para.style.name or "").lower() if para.style is not None else ""
+        style = (block.style.name or "").lower() if block.style is not None else ""
         is_heading = style.startswith("heading") or style == "title"
         lines.append(Line(text, None, is_heading))
-    for table in doc.tables:  # tables: one line per row, cells joined with " | "
-        for row in table.rows:
-            text = _clean(" | ".join(cell.text for cell in row.cells))
-            if text:
-                lines.append(Line(text, None, False))
     return lines
 
 

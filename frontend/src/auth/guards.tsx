@@ -1,4 +1,4 @@
-// Route guards. Owner: Monika.
+// Route guards. Owner: Satya (Member 5 – Frontend, Evaluation & Documentation).
 // They only control navigation; the backend still checks the token and role on every request.
 import { Loader2, ShieldX } from "lucide-react";
 import type { ReactNode } from "react";

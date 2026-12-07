@@ -1,3 +1,4 @@
+// Owner: Satya (Member 5 – Frontend, Evaluation & Documentation)
 import { useEffect, useState } from "react";
 
 /** Returns `value` only after it has stopped changing for `delayMs` (used for search boxes). */

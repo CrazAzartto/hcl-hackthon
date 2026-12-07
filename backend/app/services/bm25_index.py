@@ -1,4 +1,4 @@
-"""In-memory search index over all chunks: BM25 (keywords) + embedding matrix (meaning). Owner: Sunny.
+"""In-memory search index over all chunks: BM25 (keywords) + embedding matrix (meaning). Owner: Sunny (Member 3 – RAG & AI Question Answering).
 
 Built lazily on first search and rebuilt after any upload/delete (invalidate()). At policy-library
 scale (thousands of chunks) a full rebuild takes milliseconds, so no incremental index is needed.

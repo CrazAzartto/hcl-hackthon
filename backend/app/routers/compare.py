@@ -1,4 +1,4 @@
-"""POST /api/compare (§6.11). Owner: Monika. S0 wiring calls the compare stub."""
+"""POST /api/compare (§6.11). Owner: Nisarg (Member 4 – Version Management & Compliance). S0 wiring calls the compare stub."""
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 

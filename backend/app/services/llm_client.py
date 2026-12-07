@@ -1,4 +1,4 @@
-"""Groq chat-completions client (OpenAI-compatible HTTPS). Owner: Monika.
+"""Groq chat-completions client (OpenAI-compatible HTTPS). Owner: Sunny (Member 3 – RAG & AI Question Answering).
 
 The LLM is OPTIONAL: it only phrases answers from passages we give it. Any failure raises
 LLMUnavailable and qa.py switches to the extractive answer — a failure is never an API error.

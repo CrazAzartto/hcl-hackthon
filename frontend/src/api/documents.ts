@@ -1,6 +1,8 @@
+// Owner: Satya (Member 5 – Frontend, Evaluation & Documentation)
 // Typed calls for auth + documents (ARCHITECTURE §6.1–6.8). All go through client.ts.
 import { get, post, postForm, qs } from "./client";
 import type {
+  ChunkListResponse,
   DocumentDetail,
   DocumentListResponse,
   DocumentUploadFields,
@@ -21,6 +23,8 @@ export interface DocumentFilters {
 }
 export const listDocuments = (f: DocumentFilters) => get<DocumentListResponse>(`/documents${qs({ ...f })}`);
 export const getDocument = (id: number) => get<DocumentDetail>(`/documents/${id}`);
+export const listChunks = (id: number, section?: string) =>
+  get<ChunkListResponse>(`/documents/${id}/chunks${qs({ section })}`);
 export const listFamilies = () => get<FamiliesResponse>("/families");
 
 /** Multipart upload. Empty optional fields are left out so the backend treats them as missing. */

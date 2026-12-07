@@ -1,3 +1,4 @@
+// Owner: Satya (Member 5 – Frontend, Evaluation & Documentation)
 // App frame: left sidebar navigation + top bar (user, role, LLM status, logout).
 import { useQuery } from "@tanstack/react-query";
 import clsx from "clsx";
@@ -6,6 +7,7 @@ import {
   ClipboardList,
   FileSearch,
   GitCompare,
+  History,
   Library,
   LogOut,
   MessageSquareText,
@@ -29,6 +31,7 @@ const NAV: NavItem[] = [
   { to: "/ask", label: "Ask", icon: MessageSquareText },
   { to: "/compare", label: "Compare", icon: GitCompare },
   { to: "/library", label: "Library", icon: Library },
+  { to: "/versions", label: "Versions", icon: History },
   { to: "/upload", label: "Upload", icon: Upload, roles: ["admin"] },
   { to: "/audit", label: "Audit", icon: ClipboardList, roles: ["auditor", "admin"] },
   { to: "/metrics", label: "Metrics", icon: BarChart3, roles: ["auditor", "admin"] },

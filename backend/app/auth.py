@@ -1,4 +1,4 @@
-"""Authentication + authorisation. Owner: Monika (moved from Sunny, see ARCHITECTURE §4).
+"""Authentication + authorisation. Owner: Monika (Member 1 – Backend & System Integration).
 
 Flow:
   POST /api/auth/login  → authenticate() → create_token()      (routers/auth.py)

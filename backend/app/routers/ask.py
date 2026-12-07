@@ -1,4 +1,4 @@
-"""POST /api/ask (§6.10). Owner: Monika.
+"""POST /api/ask (§6.10). Owner: Sunny (Member 3 – RAG & AI Question Answering).
 
 Flow: retrieval.search (access-filtered) + count_restricted_matches → versions.resolve → qa.answer
 → audit.log_query → response. The LLM never causes an error here: qa falls back to extractive.

@@ -1,4 +1,4 @@
-"""Section (heading) detection (ARCHITECTURE §7.1 step 4). Owner: Sunny.
+"""Section (heading) detection (ARCHITECTURE §7.1 step 4). Owner: Gayathri (Member 2 – Document Processing & Ingestion).
 
 A line is a heading when the source styles it as one (DOCX Heading style, Markdown '#') or when it
 looks like one:

@@ -1,4 +1,4 @@
-"""Audit log + feedback endpoints (§6.12–6.14, FR-08). Owner: Monika.
+"""Audit log + feedback endpoints (§6.12–6.14, FR-08). Owner: Nisarg (Member 4 – Version Management & Compliance).
 
 GET  /queries                  auditor/admin — paged list (20/page), filter by status and latest rating
 GET  /queries/{id}             auditor/admin, or the person who asked — full logged answer + feedback
