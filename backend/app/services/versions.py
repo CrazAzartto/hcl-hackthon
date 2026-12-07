@@ -7,6 +7,9 @@ resolve(passages) does three things, in order:
   2. Flags: unknown version/date → "unknown_version"; future effective date → "not_yet_effective".
   3. Conflicts: two DIFFERENT current documents among the top passages that talk about the same thing
      but state different values for the same unit (INR, days, hours, %) → "conflict" note, both cited.
+     "The same thing" = similar text (cosine, or word overlap without embeddings) AND section headings
+     that share a word ("Meal Limits" / "Meals and Allowances"); "Submission Process" vs "Applying for
+     Leave" both mention working days but are different rules.
 It never invents anything: every note names the documents/sections it came from.
 """
 import re
@@ -18,6 +21,7 @@ from sqlalchemy.orm import Session
 from app.errors import Forbidden, NotFound
 from app.models import Document, User
 from app.services import embeddings
+from app.services.abstain import content_words
 from app.services.access import can_view
 from app.services.bm25_index import tokenize
 from app.types import Passage, Section, VersionNote
@@ -141,6 +145,13 @@ def _similar(a: Passage, b: Passage, vectors: dict[int, np.ndarray] | None) -> b
     return bool(wa and wb) and len(wa & wb) / len(wa | wb) >= CONFLICT_MIN_WORD_OVERLAP
 
 
+def _same_topic_headings(a: Passage, b: Passage) -> bool:
+    """Section headings share a content word (numbering ignored, plurals folded)."""
+    def words(p: Passage) -> set[str]:
+        return set(content_words(re.sub(r"^[\d.\s]+", "", p["section"] or "")))
+    return bool(words(a) & words(b))
+
+
 def _first_conflict(a: Passage, b: Passage) -> str | None:
     va, vb = _values(a["text"]), _values(b["text"])
     for unit in va.keys() & vb.keys():
@@ -165,7 +176,7 @@ def detect_conflicts(passages: list[Passage]) -> list[VersionNote]:
             pair = frozenset((a["doc_id"], b["doc_id"]))
             if a["family"] == b["family"] or pair in seen_pairs:
                 continue
-            if not _similar(a, b, vectors):
+            if not _similar(a, b, vectors) or not _same_topic_headings(a, b):
                 continue
             values = _first_conflict(a, b)
             if values:
