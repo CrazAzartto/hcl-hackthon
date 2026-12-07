@@ -137,15 +137,15 @@ sequenceDiagram
 
 ## 4. Ownership — vertical slices, both do backend + frontend
 
-- **Sunny — "Documents in"**: ingestion & parsers, section detection, chunking, indexing (embeddings + BM25), hybrid retrieval, **access control** (auth, roles, visibility filter), **version awareness** (resolver + conflict detection). UI: app shell, Login, Document library, Upload, Document detail/viewer, Version history. Data: synthetic policy corpus. Eval: retrieval + leakage.
-- **Monika — "Answers out"**: grounded Q&A (prompt, LLM client, extractive fallback, citation validator), evidence gate & **abstention**, **clause comparison**, audit + feedback, metrics. UI: Ask page (answer + citations + source drawer), Compare page, Audit/Review page, Metrics page. Data: labelled question set with reference answers. Eval: citation/grounding/abstention + report + examples.
+- **Sunny — "Documents in"**: ingestion & parsers, section detection, chunking, indexing (embeddings + BM25), hybrid retrieval, **access control** (visibility filter in retrieval + documents), **version awareness** (resolver + conflict detection). UI: app shell, Document library, Upload, Document detail/viewer, Version history. Data: synthetic policy corpus. Eval: retrieval + leakage.
+- **Monika — "Answers out"**: grounded Q&A (prompt, LLM client, extractive fallback, citation validator), evidence gate & **abstention**, **clause comparison**, audit + feedback, metrics, **authentication** (login, JWT, role guards — moved from Sunny). UI: Login + route guards, Ask page (answer + citations + source drawer), Compare page, Audit/Review page, Metrics page. Data: labelled question set with reference answers. Eval: citation/grounding/abstention + report + examples.
 
 ```
 hcl-hackthon/
 ├── backend/app/
 │   ├── main.py, config.py, db.py, models.py, schemas.py       S0 bootstrap (Sunny); later only 1-line additions
-│   ├── auth.py                                                 SUNNY
-│   ├── routers/auth.py, documents.py, search.py                SUNNY
+│   ├── auth.py, routers/auth.py                                MONIKA (moved from Sunny)
+│   ├── routers/documents.py, search.py                         SUNNY
 │   ├── routers/ask.py, compare.py, queries.py, metrics.py      MONIKA
 │   ├── services/parsers.py, sections.py, chunker.py, embeddings.py, bm25_index.py,
 │   │            retrieval.py, access.py, versions.py, ingest.py                  SUNNY
@@ -155,7 +155,8 @@ hcl-hackthon/
 │   └── tests/test_<module>.py                                  owner of module
 ├── frontend/src/
 │   ├── main.tsx, App.tsx, api/client.ts, api/types.ts, components/ui/*, layout/*   S0 (Sunny)
-│   ├── pages/Login, Library, Upload, DocumentDetail, Versions                     SUNNY
+│   ├── pages/Login, auth/AuthContext, auth/guards                                 MONIKA (moved from Sunny)
+│   ├── pages/Library, Upload, DocumentDetail, Versions                            SUNNY
 │   ├── components/docs/DocCard, VersionBadge, StatusBadge, VisibilityBadge, PassageViewer   SUNNY
 │   ├── pages/Ask, Compare, Audit, Metrics                                          MONIKA
 │   ├── components/answer/AnswerCard, CitationChip, SourceDrawer, FlagBanner, AbstainCard, FeedbackBar, DiffTable   MONIKA
@@ -237,7 +238,7 @@ Base `http://localhost:8000/api`. JWT on everything except `/auth/login`, `/heal
 ```json
 { "error": { "code": "VALIDATION_ERROR", "message": "file type must be pdf, docx or txt", "details": [{"field": "file"}] } }
 ```
-Codes: `VALIDATION_ERROR` 422, `UNAUTHORIZED` 401, `FORBIDDEN` 403, `NOT_FOUND` 404, `CONFLICT` 409 (duplicate file), `UNPROCESSABLE_DOCUMENT` 422 (no extractable text), `INTERNAL` 500. LLM failure is never an error → `answer_mode: "extractive"`.
+Codes: `VALIDATION_ERROR` 422, `UNAUTHORIZED` 401, `FORBIDDEN` 403, `NOT_FOUND` 404, `CONFLICT` 409 (duplicate file), `UNPROCESSABLE_DOCUMENT` 422 (no extractable text), `RATE_LIMITED` 429 (5 failed logins per username+client in 5 min), `INTERNAL` 500. LLM failure is never an error → `answer_mode: "extractive"`.
 
 ### 6.1 `POST /auth/login` → `{ "access_token": "...", "token_type": "bearer", "user": {"id":1,"username":"emp1","role":"employee"} }` · `GET /auth/me` → `{"id":1,"username":"emp1","role":"employee"}`
 ### 6.2 `GET /health` → `{ "status":"ok", "db":"ok", "llm":"configured|disabled", "embedding_model":"loaded|fallback|not_loaded", "documents": 12, "chunks": 340 }`
@@ -372,7 +373,9 @@ Every ask/compare logs question, passage chunk ids + ranks, answer, mode, citati
 
 ## 8. Security & privacy
 - **Pre-retrieval access filtering** (strongest guarantee: restricted text never reaches the LLM, response or log). Leak test set in evaluation (target 0 %).
-- JWT HS256 8 h, bcrypt, role dependencies; admin-only upload/patch/delete; auditor/admin for audit + metrics.
+- JWT HS256 8 h (claims sub, role, iat, exp), bcrypt, role dependencies; the role used for checks always comes from the DB, never the token; admin-only upload/patch/delete; auditor/admin for audit + metrics.
+- Login hardening: same error for unknown user and wrong password, dummy bcrypt check for unknown users (no timing leak), 5 failures per username+client in 5 min → 429, warning at startup if `JWT_SECRET` is weak.
+- Frontend: token in sessionStorage; `RequireAuth`/`RequireRole` route guards (UI only); session verified with `GET /auth/me` on load; auto sign-out at token expiry; any 401 → `/login?reason=expired&from=<page>`.
 - Prompt-injection defence: passages are delimited and labelled as data; LLM output only becomes text (no tool calls); citation validator rejects unsupported sentences.
 - Upload hardening: extension + magic-byte check, 10 MB cap, files stored under random names in `backend/uploads/` (gitignored), never executed.
 - Secrets in `.env`; CORS restricted; parameterised SQL via SQLAlchemy; pagination caps.

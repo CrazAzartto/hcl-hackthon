@@ -12,7 +12,7 @@ import {
   Upload,
   type LucideIcon,
 } from "lucide-react";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Outlet } from "react-router-dom";
 import { get } from "../api/client";
 import type { Health, Role } from "../api/types";
 import { useAuth } from "../auth/AuthContext";
@@ -38,12 +38,10 @@ const roleTone: Record<Role, BadgeTone> = { employee: "neutral", auditor: "info"
 
 export function AppShell() {
   const { user, hasRole, signOut } = useAuth();
-  const navigate = useNavigate();
   const items = NAV.filter((item) => !item.roles || hasRole(item.roles));
 
   function handleLogout() {
-    signOut();
-    navigate("/login");
+    signOut("user"); // RequireAuth then redirects to /login
   }
 
   return (
@@ -80,7 +78,7 @@ export function AppShell() {
               className="inline-flex items-center gap-1.5 rounded px-2 py-1 text-sm text-ink-muted transition-colors hover:bg-slate-100 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <LogOut className="h-4 w-4" aria-hidden />
-              {user ? "Log out" : "Log in"}
+              Log out
             </button>
           </div>
         </header>

@@ -1,8 +1,15 @@
-"""POST /api/auth/login, GET /api/auth/me. Owner: Sunny."""
-from fastapi import APIRouter, Depends
+"""POST /api/auth/login, GET /api/auth/me. Owner: Monika (see ARCHITECTURE §4)."""
+from fastapi import APIRouter, Depends, Request
 from sqlalchemy.orm import Session
 
-from app.auth import authenticate, create_token, get_current_user
+from app.auth import (
+    authenticate,
+    check_login_allowed,
+    clear_login_failures,
+    create_token,
+    get_current_user,
+    record_login_failure,
+)
 from app.db import get_db
 from app.errors import ApiError
 from app.models import User
@@ -12,10 +19,18 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 @router.post("/login", response_model=LoginResponse)
-def login(body: LoginRequest, db: Session = Depends(get_db)):
-    user = authenticate(db, body.username, body.password)
+def login(body: LoginRequest, request: Request, db: Session = Depends(get_db)):
+    username = body.username.strip()
+    client = request.client.host if request.client else "unknown"
+    check_login_allowed(username, client)
+
+    user = authenticate(db, username, body.password)
     if user is None:
+        record_login_failure(username, client)
+        # Same message for unknown user and wrong password (no username enumeration).
         raise ApiError(401, "UNAUTHORIZED", "invalid username or password")
+
+    clear_login_failures(username, client)
     return LoginResponse(access_token=create_token(user), user=UserOut.model_validate(user))
 
 

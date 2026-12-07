@@ -27,6 +27,8 @@ Copy `docs/` in. Push `main`, tell Monika "S0 on main", `git checkout -b sunny-d
 `pages/Library.tsx`: table/cards (title, family, `VersionBadge`, `StatusBadge` approved/draft/superseded/unknown, `VisibilityBadge`, effective date, sections count), filters (family, status), search, empty/loading/error. `pages/Upload.tsx` (admin): drag-and-drop, metadata form (title, family with datalist, version, effective date, status, visibility), progress, result card with sections found, warnings, superseded docs; 409/422 messages.
 
 ## S5 — Access control + auth + Login (14:00–14:40)
+> **Auth part done by Monika** (branch `monika-auth`): `auth.py`, `routers/auth.py`, `pages/Login.tsx`, `auth/AuthContext.tsx`, `auth/guards.tsx`, 401 → login, nav hiding, route guards, `tests/test_auth.py`. **Sunny still owns:** `access.allowed_visibilities` enforcement in `search`, `GET /documents*`, `get_sections`; `retrieval.count_restricted_matches`; `tests/test_access.py`.
+
 `auth.py` (bcrypt, JWT HS256 8 h, `get_current_user`, `require_role(*roles)`), `access.allowed_visibilities` (employee: public, internal; auditor/admin: + restricted), enforce in `search`, `GET /documents*`, `get_sections` (403). `retrieval.count_restricted_matches(db, query, user)` = count of restricted chunks with BM25 > 0 for the query (number only; create it as a stub returning 0 in S0). Tell Monika to add `require_role` on her audit/metrics routes. `pages/Login.tsx` (centred card, demo credential hints for 3 roles), token in sessionStorage, 401 → login, hide admin/auditor nav items. `tests/test_access.py`: employee search never returns restricted chunk ids.
 
 ## S6 — Version resolver + conflict detector (14:40–15:20)
