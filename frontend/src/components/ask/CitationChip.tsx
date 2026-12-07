@@ -45,7 +45,7 @@ export function CitationChip({
         onBlur={close}
         onKeyDown={(e) => e.key === "Escape" && close()}
         className={clsx(
-          "ml-0.5 inline-flex h-5 items-center rounded px-1.5 font-mono text-xs font-medium leading-none transition-colors",
+          "inline-flex h-5 items-center rounded px-1.5 font-mono text-xs font-medium leading-none transition-colors",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1",
           invalid
             ? "border border-dashed border-rose-300 bg-rose-50 text-rose-700 line-through decoration-rose-400 hover:bg-rose-100"

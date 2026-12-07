@@ -2,6 +2,7 @@
 import { Clock, TextQuote } from "lucide-react";
 import { useMemo } from "react";
 import type { AskResponse } from "../../api/types";
+import { markerIds } from "../../lib/markers";
 import { Card, Skeleton } from "../ui";
 import { AbstainCard } from "./AbstainCard";
 import { ConfidencePill, ModeChip } from "./AnswerBadges";
@@ -31,8 +32,11 @@ export function AnswerCard({
   const byMarker = useMemo(() => new Map(sources.map((s) => [s.marker ?? "", s])), [sources]);
   const abstained = response.status === "abstained";
   const restricted = response.abstain_reason === "restricted_only";
-  // Only cite sources that actually appear in the answer text, in marker order.
-  const cited = sources.filter((s) => s.marker && response.answer.includes(`[${s.marker}]`));
+  // Only list sources the answer text actually cites (any marker form, see lib/markers), in marker order.
+  const cited = useMemo(() => {
+    const used = markerIds(response.answer);
+    return sources.filter((s) => s.marker && used.includes(s.marker));
+  }, [response, sources]);
 
   return (
     <Card>

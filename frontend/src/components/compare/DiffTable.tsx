@@ -24,7 +24,7 @@ export function DiffTable({
   highlighted: number | null;
 }) {
   return (
-    <Card className="overflow-x-auto">
+    <Card className="relative overflow-x-auto">
       <table className="w-full min-w-[760px] table-fixed text-left text-sm">
         <caption className="sr-only">
           Section-by-section differences between {docA.title} {docA.version && `v${docA.version}`} and {docB.title}{" "}
