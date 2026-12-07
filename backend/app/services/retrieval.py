@@ -4,7 +4,8 @@ Order of operations (the order is the security guarantee):
   1. Access filter FIRST: only chunks from documents whose visibility the user may see become
      candidates. Restricted chunks never get a rank, never reach the response, the LLM or the logs.
   2. BM25 top-20 and cosine top-20 over the candidates.
-  3. RRF: score = sum over both lists of 1 / (60 + rank)  → top-k.
+  3. RRF: score = sum over both lists of 1 / (60 + rank)  → top-k, at most 3 chunks per document
+     (so a document whose title matches the question can't push every other document out).
 Superseded versions: when include_superseded is False, the top-k is filled with non-superseded
 passages; superseded passages that would have made the top-k are appended after them so the
 version resolver can say "v1.0 also matches but is superseded" — it then drops them.
@@ -19,6 +20,7 @@ from app.types import Passage
 
 RRF_K = 60
 POOL = 20  # candidates taken from each ranker before fusion
+MAX_PER_DOC = 3  # diversity: one document whose title matches the question can't fill the whole top-k
 
 
 def _candidate_mask(db: Session, index, user: User, doc_ids: list[int] | None) -> np.ndarray:
@@ -65,6 +67,24 @@ def _to_passages(db: Session, ordered: list[tuple[int, float, float, float]]) ->
     return passages
 
 
+def _diversify(db: Session, ordered: list[tuple[int, float, float, float]], k: int) -> list[tuple[int, float, float, float]]:
+    """Best-first top-k with at most MAX_PER_DOC chunks per document; if fewer than k documents
+    qualify, the remaining slots are filled with the next best chunks, placed after the diverse ones."""
+    ids = [cid for cid, *_ in ordered]
+    doc_of = dict(db.query(Chunk.id, Chunk.document_id).filter(Chunk.id.in_(ids)).all()) if ids else {}
+    picked, overflow, per_doc = [], [], {}
+    for o in ordered:
+        doc = doc_of.get(o[0])
+        if per_doc.get(doc, 0) < MAX_PER_DOC:
+            per_doc[doc] = per_doc.get(doc, 0) + 1
+            picked.append(o)
+        else:
+            overflow.append(o)
+        if len(picked) == k:
+            break
+    return picked + overflow[: k - len(picked)]  # extra chunks go after the other documents
+
+
 def _superseded_ids(db: Session, chunk_ids: list[int]) -> set[int]:
     if not chunk_ids:
         return set()
@@ -97,9 +117,9 @@ def search(
     ordered = [(int(index.chunk_ids[pos]), score, float(bm25[pos]), float(cos[pos])) for pos, score in fused]
 
     if include_superseded:
-        return _to_passages(db, ordered[:k])
+        return _to_passages(db, _diversify(db, ordered, k))
     old = _superseded_ids(db, [cid for cid, *_ in ordered])
-    current = [o for o in ordered if o[0] not in old][:k]
+    current = _diversify(db, [o for o in ordered if o[0] not in old], k)
     # superseded hits that outranked the last current passage → kept for the resolver's version note
     cutoff = current[-1][1] if current else 0.0
     stale = [o for o in ordered if o[0] in old and o[1] >= cutoff][:3]
