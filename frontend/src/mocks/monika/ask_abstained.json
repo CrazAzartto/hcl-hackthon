@@ -1,0 +1,21 @@
+{
+  "query_id": 119,
+  "status": "abstained",
+  "answer_mode": "abstained",
+  "answer": "The supplied documents do not establish whether exceptions are automatically approved.",
+  "abstain_reason": "no_supporting_passage",
+  "missing_evidence": "Travel Policy v2.0 §5 says exceptions need written approval from the department head, but nothing about automatic approval.",
+  "clarifying_question": "Do you mean exceptions to the 15-day submission deadline? Please check with the policy owner.",
+  "citations": [
+    { "marker": "S1", "chunk_id": 44, "doc_id": 7, "doc_title": "Travel Policy", "version": "2.0", "effective_date": "2025-04-01", "section": "5. Exceptions", "page": 4, "quote": "Any exception to this policy requires prior written approval from the department head.", "valid": true }
+  ],
+  "confidence": 0.22,
+  "version_notes": [],
+  "conflicts": [],
+  "passages": [
+    { "chunk_id": 44, "doc_id": 7, "doc_title": "Travel Policy", "family": "Travel Policy", "version": "2.0", "status": "approved", "section": "5. Exceptions", "page_start": 4, "score_rrf": 0.0301, "rank": 1 },
+    { "chunk_id": 88, "doc_id": 14, "doc_title": "Procurement Policy", "family": "Procurement Policy", "version": "2.2", "status": "approved", "section": "7. Approvals", "page_start": 5, "score_rrf": 0.0262, "rank": 2 }
+  ],
+  "disclaimer": "Document-grounded information, not legal or compliance approval.",
+  "latency_ms": 640
+}

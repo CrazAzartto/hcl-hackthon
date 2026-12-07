@@ -1,0 +1,11 @@
+{
+  "items": [
+    { "query_id": 123, "user": "emp1", "question": "What is the escalation timeline for a security incident?", "status": "abstained", "answer_mode": "abstained", "confidence": 0.0, "rating": null, "created_at": "2026-12-07T11:42:10Z" },
+    { "query_id": 122, "user": "emp1", "question": "What's the limit?", "status": "abstained", "answer_mode": "abstained", "confidence": 0.1, "rating": null, "created_at": "2026-12-07T11:40:02Z" },
+    { "query_id": 121, "user": "emp1", "question": "What is the daily meal limit on business travel?", "status": "answered_with_conflict", "answer_mode": "llm", "confidence": 0.58, "rating": "up", "created_at": "2026-12-07T11:36:47Z" },
+    { "query_id": 119, "user": "emp1", "question": "Are policy exceptions automatically approved?", "status": "abstained", "answer_mode": "abstained", "confidence": 0.22, "rating": "up", "created_at": "2026-12-07T11:25:31Z" },
+    { "query_id": 118, "user": "emp1", "question": "When must travel expense claims be submitted?", "status": "answered", "answer_mode": "llm", "confidence": 0.86, "rating": "up", "created_at": "2026-12-07T11:20:04Z" },
+    { "query_id": 117, "user": "admin", "question": "How many days of annual leave can be carried forward?", "status": "answered", "answer_mode": "extractive", "confidence": 0.64, "rating": "down", "created_at": "2026-12-07T11:12:56Z" }
+  ],
+  "total": 6
+}
