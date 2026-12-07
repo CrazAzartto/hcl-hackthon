@@ -23,7 +23,7 @@ export function Badge({
   children: ReactNode;
 }) {
   return (
-    <span className={clsx("inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium", tones[tone], className)}>
+    <span className={clsx("inline-flex items-center gap-1 whitespace-nowrap rounded px-2 py-0.5 text-xs font-medium", tones[tone], className)}>
       {children}
     </span>
   );
