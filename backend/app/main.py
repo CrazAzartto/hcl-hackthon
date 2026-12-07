@@ -19,6 +19,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     init_db()
+    embeddings.available()  # load MiniLM at startup so the first upload/search isn't slow
     yield
 
 
