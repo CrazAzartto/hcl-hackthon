@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from app.auth import (
     authenticate,
     check_login_allowed,
+    client_ip,
     clear_login_failures,
     create_token,
     get_current_user,
@@ -21,7 +22,7 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 @router.post("/login", response_model=LoginResponse)
 def login(body: LoginRequest, request: Request, db: Session = Depends(get_db)):
     username = body.username.strip()
-    client = request.client.host if request.client else "unknown"
+    client = client_ip(request)
     check_login_allowed(username, client)
 
     user = authenticate(db, username, body.password)

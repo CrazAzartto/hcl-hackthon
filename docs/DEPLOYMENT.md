@@ -47,6 +47,8 @@ Demo users (seeded automatically): `emp1 / emp123` (employee), `aud1 / aud123` (
 | `LLM_TIMEOUT_S` | `8` | |
 | `FRONTEND_ORIGIN` | `https://policylens-web-neon.vercel.app` | CORS — must equal the web app URL exactly |
 | `GROQ_API_KEY` | *(optional, set)* | from console.groq.com → enables LLM answers |
+| `ADMIN_PASSWORD` | *(recommended)* your own strong value | replaces the public demo `admin123` on start-up (admin can upload, delete and change visibility) |
+| `ASK_RATE_PER_MIN` | `20` (default) | per-user limit on `/ask` + `/compare` (protects the Groq quota); `0` = off |
 | `GROQ_MODEL` / `GROQ_FALLBACK_MODEL` | `openai/gpt-oss-120b` / `openai/gpt-oss-20b` | Llama 3.x models were shut down by Groq (2026-08-16) |
 
 ### `policylens-web` (frontend, build time — redeploy after changing)

@@ -9,7 +9,7 @@ import time
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from app.auth import get_current_user
+from app.auth import check_llm_rate, get_current_user
 from app.db import get_db
 from app.errors import ApiError
 from app.models import User
@@ -47,6 +47,7 @@ def compare(body: CompareRequest, db: Session = Depends(get_db), user: User = De
         raise ApiError(422, "VALIDATION_ERROR", "doc_b_id: must be a different document from doc_a_id",
                        [{"field": "doc_b_id", "issue": "same as doc_a_id"}])
     topic = (body.topic or "").strip() or None
+    check_llm_rate(user)
     result = compare_service.compare(db, user, body.doc_a_id, body.doc_b_id, topic)
     latency_ms = int((time.perf_counter() - started) * 1000)
     query_id = audit.log_query(db, user, _question(result, topic), _logged_passages(result["rows"]), result,
