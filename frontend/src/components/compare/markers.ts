@@ -10,7 +10,8 @@ export interface MarkerTarget {
   row: CompareRow;
 }
 
-export const MARKER_PATTERN = /\[([AB]\d+)\]/g;
+/** Marker letters for lib/markers splitMarkers(): "[A1]", "[ B2 ]", "[A1, B1]" are all recognised. */
+export const MARKER_LETTERS = "AB";
 
 export function resolveMarker(marker: string, rows: CompareRow[]): MarkerTarget | undefined {
   const m = /^([AB])(\d+)$/.exec(marker);

@@ -15,7 +15,7 @@ export function QueryTable({
   onSelect: (id: number) => void;
 }) {
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className="w-full min-w-[860px] text-left text-sm">
         <thead className="border-b border-border bg-slate-50 text-xs font-medium uppercase tracking-wide text-ink-muted">
           <tr>

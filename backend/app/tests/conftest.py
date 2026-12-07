@@ -8,6 +8,7 @@ os.environ["DISABLE_EMBEDDINGS"] = "true"
 os.environ["GROQ_API_KEY"] = ""
 os.environ["UPLOAD_DIR"] = f"{_tmp}/uploads"
 os.environ["JWT_SECRET"] = "test-secret-that-is-at-least-32-bytes-long"
+os.environ["ASK_RATE_PER_MIN"] = "0"  # tests ask many questions; the limiter has its own test
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

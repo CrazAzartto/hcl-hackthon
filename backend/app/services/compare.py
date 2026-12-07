@@ -53,8 +53,11 @@ Rules:
 5. Use at most 4 short sentences. Do not give legal advice or compliance approval."""
 
 _TOKEN = re.compile(r"\S+|\s+")  # words AND the whitespace between them
-_MARKER = re.compile(r"\[\s*([AB])(\d+)\s*\]")
+_MARKER_GROUP = re.compile(r"\[\s*[AB]\s*\d+(?:\s*[,;]?\s*[AB]\s*\d+)*\s*\]")  # [A1] [B2] [A1, B1] [ A1 ]
+_MARKER = re.compile(r"([AB])\s*(\d+)")
 _NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+# Section / version references ("§4", "§4.2", "v2.0") are not claims about the text: skip them in the number check.
+_REFERENCE = re.compile(r"§\s*\d+(?:\.\d+)*|\bv\d+(?:\.\d+)*", re.IGNORECASE)
 _SECTION_PREFIX = re.compile(r"^(\d+(?:\.\d+)*)[.)]?\s+")
 
 
@@ -311,11 +314,13 @@ def validate_summary(reply: str, labels: dict[str, str]) -> str:
     cited passage. Returns the kept text ('' when nothing survives → rule summary)."""
     kept = []
     for sentence in split_sentences(reply):
-        markers = [f"{side}{num}" for side, num in _MARKER.findall(sentence)]
+        groups = _MARKER_GROUP.findall(sentence)
+        markers = [f"{side}{num}" for g in groups for side, num in _MARKER.findall(g)]
         if not markers or any(m not in labels for m in markers) or looks_like_injection(sentence):
             continue
         cited_text = " ".join(labels[m] for m in markers).replace(",", "")
-        numbers = {n.replace(",", "") for n in _NUMBER.findall(_MARKER.sub("", sentence))}
+        claim = _REFERENCE.sub("", _MARKER_GROUP.sub("", sentence))
+        numbers = {n.replace(",", "").rstrip(".") for n in _NUMBER.findall(claim)}
         if all(n in cited_text for n in numbers):
             kept.append(sentence)
     return " ".join(kept)

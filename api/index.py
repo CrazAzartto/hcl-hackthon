@@ -23,3 +23,12 @@ if settings.auto_seed:
             logging.getLogger("policylens").info("Seeded demo users and the 12-document corpus.")
     except Exception:  # noqa: BLE001 — never block start-up; /api/health will show 0 documents
         logging.getLogger("policylens").exception("Auto-seed failed")
+
+if settings.admin_password:
+    from app.seed import apply_admin_password  # noqa: E402
+
+    try:
+        if apply_admin_password():
+            logging.getLogger("policylens").info("Admin password updated from ADMIN_PASSWORD.")
+    except Exception:  # noqa: BLE001
+        logging.getLogger("policylens").exception("Applying ADMIN_PASSWORD failed")

@@ -68,6 +68,23 @@ def ingest_all(db, admin_id: int) -> None:
 SEED_LOCK_ID = 727_001  # any constant; Postgres advisory lock so two cold starts don't seed twice
 
 
+def apply_admin_password() -> bool:
+    """If ADMIN_PASSWORD is set, make it the "admin" account's password (so a deployment does not keep
+    the publicly documented demo password). Returns True if the password was changed."""
+    from app.auth import verify_password
+
+    new = settings.admin_password.strip()
+    if not new:
+        return False
+    with SessionLocal() as db:
+        admin = db.query(User).filter(User.username == "admin").first()
+        if admin is None or verify_password(new, admin.password_hash):
+            return False
+        admin.password_hash = hash_password(new)
+        db.commit()
+        return True
+
+
 def seed_if_empty() -> bool:
     """Deployment start-up (AUTO_SEED=true): create tables, then users + corpus only if there are no users.
     Never drops anything, so it is safe on every cold start. Returns True if it seeded."""

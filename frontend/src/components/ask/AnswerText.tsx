@@ -1,9 +1,9 @@
-// Renders answer text, turning every "[S1]" marker into an inline CitationChip.
+// Renders answer text, turning every source marker into an inline CitationChip.
+// Parsing is tolerant: "[S1]", "[ S1 ]", "[S1, S4]" and "[S1][S3]" all become chips (see lib/markers).
 import { Fragment } from "react";
+import { splitMarkers } from "../../lib/markers";
 import { CitationChip } from "./CitationChip";
 import type { SourceRef } from "./source";
-
-const MARKER = /\[(S\d+)\]/g;
 
 export function AnswerText({
   text,
@@ -16,15 +16,20 @@ export function AnswerText({
   onOpenSource: (s: SourceRef) => void;
   className?: string;
 }) {
-  // split() with a capture group keeps the markers at odd indexes: ["text ", "S1", ". more ", "S2", ""]
-  const parts = text.split(MARKER);
   return (
     <p className={className}>
-      {parts.map((part, i) =>
-        i % 2 === 1 ? (
-          <CitationChip key={i} marker={part} source={sources.get(part)} onOpen={onOpenSource} />
+      {splitMarkers(text).map((part, i) =>
+        part.kind === "markers" ? (
+          <span key={i} className="ml-1 whitespace-nowrap">
+            {part.ids.map((id, j) => (
+              <Fragment key={id}>
+                {j > 0 && " "}
+                <CitationChip marker={id} source={sources.get(id)} onOpen={onOpenSource} />
+              </Fragment>
+            ))}
+          </span>
         ) : (
-          <Fragment key={i}>{part}</Fragment>
+          <Fragment key={i}>{part.text}</Fragment>
         ),
       )}
     </p>
