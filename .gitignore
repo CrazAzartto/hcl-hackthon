@@ -19,6 +19,15 @@ coverage/
 *.pem
 *.key
 
+# App runtime data
+*.db
+uploads/
+backend/uploads/
+models_cache/
+.pytest_cache/
+scratch/
+docs.zip
+
 # OS / editor
 .DS_Store
 Thumbs.db

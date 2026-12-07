@@ -1,0 +1,11 @@
+{
+  "passages": [
+    { "chunk_id": 41, "doc_id": 7, "doc_title": "Travel Policy", "version": "2.0", "status": "approved",
+      "section": "4. Claims submission", "page_start": 3, "text": "Claims must be submitted within 15 days of trip completion...",
+      "score_rrf": 0.032, "rank": 1 }
+  ],
+  "version_notes": [
+    { "kind": "newer_version_exists", "message": "Travel Policy v1.0 (superseded) also matches; v2.0 used.", "doc_ids": [3, 7] }
+  ],
+  "filtered_restricted": 0
+}

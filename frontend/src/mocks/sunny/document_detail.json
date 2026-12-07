@@ -1,0 +1,12 @@
+{
+  "id": 7, "title": "Travel Policy", "family": "Travel Policy", "version": "2.0", "effective_date": "2025-04-01",
+  "status": "approved", "visibility": "internal", "file_type": "pdf", "page_count": 6, "chunk_count": 18,
+  "ingest_warnings": [], "file_name": "travel_policy_v2.pdf", "created_at": "2026-12-07T10:00:00Z",
+  "sections": [
+    { "section": "1. Purpose", "page_start": 1, "page_end": 1, "chunk_ids": [35] },
+    { "section": "2. Scope", "page_start": 1, "page_end": 2, "chunk_ids": [36, 37] },
+    { "section": "3. Booking", "page_start": 2, "page_end": 3, "chunk_ids": [38, 39, 40] },
+    { "section": "4. Claims submission", "page_start": 3, "page_end": 3, "chunk_ids": [41, 42] },
+    { "section": "5. Exceptions", "page_start": 4, "page_end": 4, "chunk_ids": [44] }
+  ]
+}

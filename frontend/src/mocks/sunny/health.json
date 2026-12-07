@@ -1,0 +1,1 @@
+{ "status": "ok", "db": "ok", "llm": "configured", "embedding_model": "loaded", "documents": 12, "chunks": 340 }

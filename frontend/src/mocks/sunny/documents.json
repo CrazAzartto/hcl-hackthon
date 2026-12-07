@@ -1,0 +1,9 @@
+{
+  "items": [
+    { "id": 7, "title": "Travel Policy", "family": "Travel Policy", "version": "2.0", "effective_date": "2025-04-01", "status": "approved", "visibility": "internal", "file_type": "pdf", "page_count": 6, "chunk_count": 18, "ingest_warnings": [], "file_name": "travel_policy_v2.pdf", "created_at": "2026-12-07T10:00:00Z" },
+    { "id": 3, "title": "Travel Policy", "family": "Travel Policy", "version": "1.0", "effective_date": "2023-01-01", "status": "superseded", "visibility": "internal", "file_type": "pdf", "page_count": 5, "chunk_count": 15, "ingest_warnings": [], "file_name": "travel_policy_v1.pdf", "created_at": "2026-12-07T09:58:00Z" },
+    { "id": 9, "title": "Expense SOP", "family": "Expense SOP", "version": "1.2", "effective_date": "2024-07-01", "status": "approved", "visibility": "public", "file_type": "docx", "page_count": null, "chunk_count": 11, "ingest_warnings": [], "file_name": "expense_sop.docx", "created_at": "2026-12-07T09:59:00Z" },
+    { "id": 11, "title": "Leave Policy", "family": "Leave Policy", "version": "4.0", "effective_date": "2027-01-01", "status": "approved", "visibility": "internal", "file_type": "pdf", "page_count": 4, "chunk_count": 12, "ingest_warnings": [], "file_name": "leave_policy_v4.pdf", "created_at": "2026-12-07T10:02:00Z" },
+    { "id": 12, "title": "Remote Work Guidelines", "family": "Remote Work Guidelines", "version": null, "effective_date": null, "status": "unknown", "visibility": "public", "file_type": "txt", "page_count": null, "chunk_count": 6, "ingest_warnings": ["Version or effective date not found — answers from this document will be flagged."], "file_name": "remote_work.txt", "created_at": "2026-12-07T10:03:00Z" }
+  ]
+}

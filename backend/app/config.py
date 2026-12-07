@@ -1,0 +1,31 @@
+"""Application settings, read from environment variables / backend/.env."""
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    database_url: str = "sqlite:///./policy.db"
+    jwt_secret: str = "change-me-in-env"
+    jwt_expire_hours: int = 8
+
+    groq_api_key: str = ""
+    groq_model: str = "llama-3.3-70b-versatile"
+    groq_fallback_model: str = "llama-3.1-8b-instant"
+    llm_timeout_s: float = 8.0
+
+    frontend_origin: str = "http://localhost:5173"
+    upload_dir: str = "./uploads"
+    max_upload_mb: int = 10
+
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    models_cache: str = "./models_cache"
+    # Set to true to skip loading MiniLM (BM25-only retrieval) — handy for fast tests.
+    disable_embeddings: bool = False
+
+    @property
+    def llm_enabled(self) -> bool:
+        return bool(self.groq_api_key.strip())
+
+
+settings = Settings()

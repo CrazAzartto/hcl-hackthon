@@ -1,0 +1,9 @@
+[
+  { "family": "Travel Policy", "versions": [
+    { "id": 3, "version": "1.0", "effective_date": "2023-01-01", "status": "superseded" },
+    { "id": 7, "version": "2.0", "effective_date": "2025-04-01", "status": "approved" } ] },
+  { "family": "Expense SOP", "versions": [
+    { "id": 9, "version": "1.2", "effective_date": "2024-07-01", "status": "approved" } ] },
+  { "family": "Leave Policy", "versions": [
+    { "id": 11, "version": "4.0", "effective_date": "2027-01-01", "status": "approved" } ] }
+]

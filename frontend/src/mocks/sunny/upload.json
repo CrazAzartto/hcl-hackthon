@@ -1,0 +1,4 @@
+{ "id": 7, "title": "Travel Policy", "family": "Travel Policy", "version": "2.0", "effective_date": "2025-04-01",
+  "status": "approved", "visibility": "internal", "file_type": "pdf", "page_count": 6, "chunk_count": 18,
+  "sections": ["1. Purpose", "2. Scope", "3. Booking", "4. Claims submission", "5. Exceptions"],
+  "ingest_warnings": [], "superseded_doc_ids": [3] }

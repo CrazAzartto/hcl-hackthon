@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1570" height="750" viewBox="0 0 1570 750" font-family="Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><rect width="100%" height="100%" fill="white"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e1e1e"/></marker></defs>
+<rect x="30" y="110" width="290" height="600" rx="10" fill="#eef2ff" stroke="#1e1e1e" stroke-width="1" stroke-dasharray="8 6"/>
+<rect x="50" y="160" width="250" height="70" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="50" y="250" width="250" height="60" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="50" y="330" width="250" height="70" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="50" y="420" width="250" height="60" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="50" y="500" width="250" height="60" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="380" y="110" width="860" height="600" rx="10" fill="#f8fafc" stroke="#1e1e1e" stroke-width="1" stroke-dasharray="8 6"/>
+<rect x="400" y="160" width="170" height="230" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="600" y="150" width="620" height="250" rx="10" fill="#e0f2fe" stroke="#1e1e1e" stroke-width="1" stroke-dasharray="8 6"/>
+<rect x="615" y="190" width="110" height="70" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="740" y="190" width="110" height="70" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="865" y="190" width="110" height="70" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="615" y="300" width="110" height="80" rx="10" fill="#fee2e2" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="740" y="300" width="110" height="80" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="865" y="300" width="140" height="80" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="600" y="420" width="620" height="270" rx="10" fill="#dcfce7" stroke="#1e1e1e" stroke-width="1" stroke-dasharray="8 6"/>
+<rect x="615" y="460" width="120" height="80" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="750" y="460" width="130" height="80" rx="10" fill="#fef9c3" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="895" y="460" width="120" height="80" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="1030" y="460" width="170" height="80" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="750" y="580" width="130" height="70" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<polyline points="725,225.0 740,225.0" fill="none" stroke="#1e1e1e" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="850,225.0 865,225.0" fill="none" stroke="#1e1e1e" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="725,340.0 740,340.0" fill="none" stroke="#1e1e1e" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="850,340.0 865,340.0" fill="none" stroke="#1e1e1e" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="735,500.0 750,500.0" fill="none" stroke="#1e1e1e" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="880,500.0 895,500.0" fill="none" stroke="#1e1e1e" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="1015,500.0 1030,500.0" fill="none" stroke="#1e1e1e" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="935,380 935,410 675,410 675,460" fill="none" stroke="#1e1e1e" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="320,275 400,275" fill="none" stroke="#1e1e1e" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="570,340 615,340" fill="none" stroke="#1e1e1e" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="570,370 585,370 585,615 750,615" fill="none" stroke="#1e1e1e" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="570,225 615,225" fill="none" stroke="#1e1e1e" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="1300" y="170" width="230" height="110" rx="10" fill="#e0f2fe" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1300" y="320" width="230" height="60" rx="10" fill="#f1f5f9" stroke="#1e1e1e" stroke-width="1"/>
+<polyline points="920,260 920,275 1260,275 1260,350 1300,350" fill="none" stroke="#1e1e1e" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="1300" y="450" width="230" height="90" rx="10" fill="#fef9c3" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="1300" y="590" width="230" height="90" rx="10" fill="#f1f5f9" stroke="#1e1e1e" stroke-width="1"/>
+<polyline points="975,225.0 1300,225.0" fill="none" stroke="#1e1e1e" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="1115,540 1115,635 1300,635" fill="none" stroke="#1e1e1e" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="815,540 815,560 1260,560 1260,495 1300,495" fill="none" stroke="#1e1e1e" stroke-width="1.5" stroke-dasharray="8 6" marker-end="url(#a)"/>
+<text x="40" y="48.0" font-size="28" fill="#1e1e1e">PolicyLens — Policy Document Q&amp;A &amp; Compliance Evidence Assistant</text>
+<text x="40" y="77.0" font-size="15" fill="#475569">Modular monolith · React + FastAPI + SQLite/PostgreSQL · local MiniLM + BM25 · optional free LLM · extractive fallback</text>
+<text x="45" y="133.0" font-size="15" fill="#1e1e1e">Browser · React + Vite + Tailwind</text>
+<text x="175.0" y="191.25" font-size="15" text-anchor="middle" fill="#1e1e1e">Ask</text>
+<text x="175.0" y="210.0" font-size="15" text-anchor="middle" fill="#1e1e1e">answer + citation chips</text>
+<text x="175.0" y="276.25" font-size="15" text-anchor="middle" fill="#1e1e1e">Compare clauses</text>
+<text x="175.0" y="295.0" font-size="15" text-anchor="middle" fill="#1e1e1e">(diff table)</text>
+<text x="175.0" y="361.25" font-size="15" text-anchor="middle" fill="#1e1e1e">Library · Upload ·</text>
+<text x="175.0" y="380.0" font-size="15" text-anchor="middle" fill="#1e1e1e">Document viewer · Versions</text>
+<text x="175.0" y="446.25" font-size="15" text-anchor="middle" fill="#1e1e1e">Audit &amp; review</text>
+<text x="175.0" y="465.0" font-size="15" text-anchor="middle" fill="#1e1e1e">(feedback)</text>
+<text x="175.0" y="535.625" font-size="15" text-anchor="middle" fill="#1e1e1e">Metrics &amp; evaluation</text>
+<text x="50" y="603.0" font-size="13" fill="#475569">Roles: employee · auditor · admin</text>
+<text x="50" y="619.25" font-size="13" fill="#475569">JWT on every call</text>
+<text x="395" y="133.0" font-size="15" fill="#1e1e1e">FastAPI modular monolith</text>
+<text x="485.0" y="223.0" font-size="13" text-anchor="middle" fill="#1e1e1e">REST API /api/*</text>
+<text x="485.0" y="239.25" font-size="13" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="485.0" y="255.5" font-size="13" text-anchor="middle" fill="#1e1e1e">JWT auth + roles</text>
+<text x="485.0" y="271.75" font-size="13" text-anchor="middle" fill="#1e1e1e">Pydantic validation</text>
+<text x="485.0" y="288.0" font-size="13" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="485.0" y="304.25" font-size="13" text-anchor="middle" fill="#1e1e1e">/ask · /compare</text>
+<text x="485.0" y="320.5" font-size="13" text-anchor="middle" fill="#1e1e1e">/documents · /search</text>
+<text x="485.0" y="336.75" font-size="13" text-anchor="middle" fill="#1e1e1e">/queries · /metrics</text>
+<text x="612" y="170.0" font-size="14" fill="#0369a1">Documents in — Sunny</text>
+<text x="670.0" y="221.75" font-size="13" text-anchor="middle" fill="#1e1e1e">Parsers</text>
+<text x="670.0" y="238.0" font-size="13" text-anchor="middle" fill="#1e1e1e">PDF·DOCX·TXT</text>
+<text x="795.0" y="221.75" font-size="13" text-anchor="middle" fill="#1e1e1e">Sections +</text>
+<text x="795.0" y="238.0" font-size="13" text-anchor="middle" fill="#1e1e1e">chunker</text>
+<text x="920.0" y="221.75" font-size="13" text-anchor="middle" fill="#1e1e1e">Indexer</text>
+<text x="920.0" y="238.0" font-size="13" text-anchor="middle" fill="#1e1e1e">MiniLM + BM25</text>
+<text x="670.0" y="328.625" font-size="13" text-anchor="middle" fill="#1e1e1e">Access filter</text>
+<text x="670.0" y="344.875" font-size="13" text-anchor="middle" fill="#1e1e1e">(before</text>
+<text x="670.0" y="361.125" font-size="13" text-anchor="middle" fill="#1e1e1e">retrieval)</text>
+<text x="795.0" y="336.75" font-size="13" text-anchor="middle" fill="#1e1e1e">Hybrid search</text>
+<text x="795.0" y="353.0" font-size="13" text-anchor="middle" fill="#1e1e1e">RRF top-8</text>
+<text x="935.0" y="328.625" font-size="13" text-anchor="middle" fill="#1e1e1e">Version resolver</text>
+<text x="935.0" y="344.875" font-size="13" text-anchor="middle" fill="#1e1e1e">+ conflict</text>
+<text x="935.0" y="361.125" font-size="13" text-anchor="middle" fill="#1e1e1e">detector</text>
+<text x="1040" y="440.0" font-size="14" fill="#15803d">Answers out — Monika</text>
+<text x="675.0" y="496.75" font-size="13" text-anchor="middle" fill="#1e1e1e">Evidence gate</text>
+<text x="675.0" y="513.0" font-size="13" text-anchor="middle" fill="#1e1e1e">abstain?</text>
+<text x="815.0" y="496.75" font-size="13" text-anchor="middle" fill="#1e1e1e">Grounded QA</text>
+<text x="815.0" y="513.0" font-size="13" text-anchor="middle" fill="#1e1e1e">LLM → extractive</text>
+<text x="955.0" y="496.75" font-size="13" text-anchor="middle" fill="#1e1e1e">Citation</text>
+<text x="955.0" y="513.0" font-size="13" text-anchor="middle" fill="#1e1e1e">validator</text>
+<text x="1115.0" y="496.75" font-size="13" text-anchor="middle" fill="#1e1e1e">Audit + feedback</text>
+<text x="1115.0" y="513.0" font-size="13" text-anchor="middle" fill="#1e1e1e">+ metrics</text>
+<text x="815.0" y="611.75" font-size="13" text-anchor="middle" fill="#1e1e1e">Clause</text>
+<text x="815.0" y="628.0" font-size="13" text-anchor="middle" fill="#1e1e1e">comparer + diff</text>
+<text x="945" y="396.0" font-size="12" fill="#475569">passages + version notes</text>
+<text x="324" y="264.0" font-size="12" fill="#475569">HTTPS JSON</text>
+<text x="338" y="293.0" font-size="12" fill="#475569">+ JWT</text>
+<text x="640" y="608.0" font-size="12" fill="#475569">/compare</text>
+<text x="1415.0" y="211.875" font-size="15" text-anchor="middle" fill="#1e1e1e">SQLite (demo)</text>
+<text x="1415.0" y="230.625" font-size="15" text-anchor="middle" fill="#1e1e1e">PostgreSQL (prod)</text>
+<text x="1415.0" y="249.375" font-size="15" text-anchor="middle" fill="#1e1e1e">docs · chunks · queries</text>
+<text x="1415.0" y="346.75" font-size="13" text-anchor="middle" fill="#1e1e1e">uploads/ original files</text>
+<text x="1415.0" y="363.0" font-size="13" text-anchor="middle" fill="#1e1e1e">(stored at ingest)</text>
+<text x="1415.0" y="481.875" font-size="15" text-anchor="middle" fill="#1e1e1e">Groq free tier</text>
+<text x="1415.0" y="500.625" font-size="15" text-anchor="middle" fill="#1e1e1e">Llama 3.x (optional)</text>
+<text x="1415.0" y="519.375" font-size="15" text-anchor="middle" fill="#1e1e1e">8 s timeout</text>
+<text x="1415.0" y="621.875" font-size="15" text-anchor="middle" fill="#1e1e1e">eval/ · labelled questions</text>
+<text x="1415.0" y="640.625" font-size="15" text-anchor="middle" fill="#1e1e1e">recall@5 · MRR · citation ·</text>
+<text x="1415.0" y="659.375" font-size="15" text-anchor="middle" fill="#1e1e1e">abstention · leak rate</text>
+<text x="1125" y="624.0" font-size="12" fill="#475569">eval/results → metrics</text>
+<text x="1010" y="576.0" font-size="12" fill="#475569">numbered passages only</text>
+<text x="400" y="443.0" font-size="13" fill="#b91c1c">Rules:</text>
+<text x="400" y="459.25" font-size="13" fill="#b91c1c">• answer only from</text>
+<text x="400" y="475.5" font-size="13" fill="#b91c1c">  cited passages</text>
+<text x="400" y="491.75" font-size="13" fill="#b91c1c">• abstain when weak</text>
+<text x="400" y="508.0" font-size="13" fill="#b91c1c">• restricted text never</text>
+<text x="400" y="524.25" font-size="13" fill="#b91c1c">  reaches LLM or logs</text>
+<text x="400" y="540.5" font-size="13" fill="#b91c1c">• LLM down →</text>
+<text x="400" y="556.75" font-size="13" fill="#b91c1c">  extractive answer</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowZTE0OWQ5Yy1mMGZiLTRlZTItYjljMS1kZTk3MDJjNWMwMjgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNMb8x2jcN6vjHiQYZ2bgjQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0YTgyYjA1Yy1jZjY2LTRkNzEtOGYyNi0zYTBiZjA2OWY5MDhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoJFfA25i1m6IG8TEiWgRbggAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggnrqGktrjQmWoxjVh2RwT1O1S4fiqYAB2YBcv/c4MmkukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIJpop2BW5ms3v7HOGeiYW8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIEFhLBnYRayw7rGJGuZxFV6JUgJZAJGk2B3JJ6lFK9+HZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GS9/Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjBlMTQ5ZDljLWYwZmItNGVlMi1iOWMxLWRlOTcwMmM1YzAyOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJlNWNhZGIwLTg2MTYtNDY2Ny05MzA5LTAzOTY5ZWQxYzFlZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCeuoaS2uNCZajGNWHZHBPU7VLh+KpgAHZgFy/9zgyaS6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggWmRCtF7mltL+UY6TVqmH/ymahNGFVij6ImRV7Xp/j1iiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggGGUQR6PuWqOtU7JJGSKlWpmwwQMH7+IZEjWRyx288Tp0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNVb538WLbHOEHZ3mOelL7E0Ht31btGTbhtvY7W7YLgtb+Fjs3OT8vafpjRH3MpViHJ7cLzk5M1I621mpEGb5O4=</c2pa:manifest></metadata></svg>
