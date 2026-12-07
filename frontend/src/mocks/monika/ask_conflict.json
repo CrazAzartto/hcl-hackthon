@@ -1,0 +1,22 @@
+{
+  "query_id": 121,
+  "status": "answered_with_conflict",
+  "answer_mode": "llm",
+  "answer": "The documents disagree on the daily meal limit. The Travel Policy v2.0 sets the limit at INR 2,000 per day for business travel [S1]. The Expense Reimbursement SOP v1.2 sets it at INR 1,500 per day [S2].",
+  "citations": [
+    { "marker": "S1", "chunk_id": 47, "doc_id": 7, "doc_title": "Travel Policy", "version": "2.0", "effective_date": "2025-04-01", "section": "6. Meals and incidentals", "page": 4, "quote": "Meal expenses during business travel are reimbursed up to INR 2,000 per day.", "valid": true },
+    { "marker": "S2", "chunk_id": 52, "doc_id": 9, "doc_title": "Expense SOP", "version": "1.2", "effective_date": "2024-07-01", "section": "3. Meal allowance", "page": null, "quote": "The daily meal allowance is capped at INR 1,500 per employee.", "valid": true }
+  ],
+  "confidence": 0.58,
+  "version_notes": [],
+  "conflicts": [
+    { "message": "Expense SOP v1.2 §3 sets meal limit INR 1,500/day; Travel Policy v2.0 §6 sets INR 2,000/day.", "chunk_ids": [52, 47] }
+  ],
+  "passages": [
+    { "chunk_id": 47, "doc_id": 7, "doc_title": "Travel Policy", "family": "Travel Policy", "version": "2.0", "status": "approved", "section": "6. Meals and incidentals", "page_start": 4, "score_rrf": 0.0328, "rank": 1 },
+    { "chunk_id": 52, "doc_id": 9, "doc_title": "Expense SOP", "family": "Expense SOP", "version": "1.2", "status": "approved", "section": "3. Meal allowance", "page_start": null, "score_rrf": 0.0322, "rank": 2 },
+    { "chunk_id": 42, "doc_id": 7, "doc_title": "Travel Policy", "family": "Travel Policy", "version": "2.0", "status": "approved", "section": "4. Claims submission", "page_start": 3, "score_rrf": 0.0279, "rank": 3 }
+  ],
+  "disclaimer": "Document-grounded information, not legal or compliance approval.",
+  "latency_ms": 1140
+}

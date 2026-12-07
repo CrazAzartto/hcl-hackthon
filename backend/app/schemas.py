@@ -258,8 +258,55 @@ class QueryList(BaseModel):
 class FeedbackIn(BaseModel):
     rating: Literal["up", "down"]
     issue: Literal["wrong", "missing_citation", "outdated", "should_abstain", "other"] | None = None
-    comment: str | None = Field(default=None, max_length=2000)
+    comment: str | None = Field(default=None, max_length=1000)
 
 
 class FeedbackCreated(BaseModel):
     feedback_id: int
+
+
+class FeedbackOut(BaseModel):
+    feedback_id: int
+    user: str
+    rating: str
+    issue: str | None = None
+    comment: str | None = None
+    created_at: datetime
+
+
+class QueryPassageOut(BaseModel):
+    """A logged passage, rebuilt from its chunk id. Hidden from viewers who can't see the document."""
+    chunk_id: int | None
+    rank: int
+    doc_id: int | None = None
+    doc_title: str | None = None
+    version: str | None = None
+    section: str | None = None
+    page_start: int | None = None
+    score_rrf: float
+    used_in_answer: bool = False
+    text: str
+
+
+class QueryDetail(BaseModel):
+    """§6.13 — the §6.10 answer as logged, plus who asked, when, and the feedback."""
+    query_id: int
+    kind: str
+    question: str
+    user: str
+    created_at: datetime
+    status: str | None
+    answer_mode: str | None
+    answer: str | None
+    abstain_reason: str | None = None
+    missing_evidence: str | None = None  # not persisted (no column in §5) → always null
+    clarifying_question: str | None = None  # not persisted (no column in §5) → always null
+    citations: list[CitationOut] = []
+    confidence: float | None
+    version_notes: list[VersionNoteOut] = []
+    conflicts: list[ConflictOut] = []
+    passages: list[QueryPassageOut] = []
+    disclaimer: str = "Document-grounded information, not legal or compliance approval."
+    latency_ms: int | None = None
+    model: str | None = None
+    feedback: list[FeedbackOut] = []

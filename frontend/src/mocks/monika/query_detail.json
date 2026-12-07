@@ -1,0 +1,29 @@
+{
+  "query_id": 118,
+  "user": "emp1",
+  "question": "When must travel expense claims be submitted?",
+  "kind": "ask",
+  "model": "llama-3.1-8b-instant",
+  "created_at": "2026-12-07T11:20:04Z",
+  "status": "answered",
+  "answer_mode": "llm",
+  "answer": "Travel expense claims must be submitted within 15 days of trip completion [S1].",
+  "citations": [
+    { "marker": "S1", "chunk_id": 41, "doc_id": 7, "doc_title": "Travel Policy", "version": "2.0", "effective_date": "2025-04-01", "section": "4. Claims submission", "page": 3, "quote": "Claims must be submitted within 15 days of trip completion.", "valid": true }
+  ],
+  "confidence": 0.86,
+  "version_notes": [
+    { "kind": "newer_version_exists", "message": "Travel Policy v1.0 said 30 days but is superseded by v2.0 (effective 2025-04-01).", "doc_ids": [3, 7] }
+  ],
+  "conflicts": [],
+  "passages": [
+    { "chunk_id": 41, "doc_id": 7, "doc_title": "Travel Policy", "version": "2.0", "section": "4. Claims submission", "page_start": 3, "text": "Claims must be submitted within 15 days of trip completion. Claims submitted after this window require written approval from the department head.", "score_rrf": 0.0325, "rank": 1 },
+    { "chunk_id": 42, "doc_id": 7, "doc_title": "Travel Policy", "version": "2.0", "section": "4. Claims submission", "page_start": 3, "text": "All claims must include itemised receipts for expenses above INR 500 and be filed through the expense portal.", "score_rrf": 0.0318, "rank": 2 },
+    { "chunk_id": 95, "doc_title": "[restricted]", "version": null, "section": "", "text": "[restricted passage]", "score_rrf": 0.0254, "rank": 3 }
+  ],
+  "disclaimer": "Document-grounded information, not legal or compliance approval.",
+  "latency_ms": 920,
+  "feedback": [
+    { "feedback_id": 9, "user": "emp1", "rating": "up", "issue": null, "comment": null, "created_at": "2026-12-07T11:21:10Z" }
+  ]
+}
