@@ -1,13 +1,13 @@
 {
-  "run_at": "2026-12-07T08:22:44+00:00",
+  "run_at": "2026-12-07T08:43:06+00:00",
   "embeddings": "off",
   "primary_mode": "extractive",
   "summary": {
     "citation_correctness": 0.78,
     "citation_correctness_all": 0.707,
     "grounded_accuracy": 0.568,
-    "abstention_precision": 0.824,
-    "abstention_recall": 0.737,
+    "abstention_precision": 0.833,
+    "abstention_recall": 0.789,
     "conflict_detection_rate": 0.667,
     "llm_share": 0.0,
     "latency_p50_ms": 8,
@@ -19,8 +19,8 @@
       "citation_correctness": 0.78,
       "citation_correctness_all": 0.707,
       "grounded_accuracy": 0.568,
-      "abstention_precision": 0.824,
-      "abstention_recall": 0.737,
+      "abstention_precision": 0.833,
+      "abstention_recall": 0.789,
       "conflict_detection_rate": 0.667,
       "llm_share": 0.0,
       "latency_p50_ms": 8,
@@ -29,16 +29,16 @@
       "n_answerable": 44,
       "n_answerable_answered": 41,
       "abstention_counts": {
-        "tp": 14,
+        "tp": 15,
         "fp": 3,
-        "fn": 5
+        "fn": 4
       },
-      "unexpected_conflicts": 3,
+      "unexpected_conflicts": 0,
       "by_type": {
         "direct": {
           "n": 25,
-          "answered": 23,
-          "answered_with_conflict": 1,
+          "answered": 24,
+          "answered_with_conflict": 0,
           "abstained": 1,
           "llm": 0,
           "citation_any": 20,
@@ -46,8 +46,8 @@
         },
         "version": {
           "n": 8,
-          "answered": 7,
-          "answered_with_conflict": 1,
+          "answered": 8,
+          "answered_with_conflict": 0,
           "abstained": 0,
           "llm": 0,
           "citation_any": 7,
@@ -101,8 +101,8 @@
         "restricted": {
           "n": 3,
           "answered": 0,
-          "answered_with_conflict": 1,
-          "abstained": 2,
+          "answered_with_conflict": 0,
+          "abstained": 3,
           "llm": 0,
           "citation_any": null,
           "grounded": null
@@ -115,7 +115,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 28,
+          "latency_ms": 37,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -129,7 +129,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "weak_evidence",
-          "latency_ms": 14,
+          "latency_ms": 11,
           "citation_any": null,
           "grounded": false,
           "cited": [
@@ -155,7 +155,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 11,
+          "latency_ms": 9,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -169,7 +169,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 11,
+          "latency_ms": 9,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -196,7 +196,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 10,
+          "latency_ms": 11,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -209,7 +209,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 8,
+          "latency_ms": 10,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -222,7 +222,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 7,
+          "latency_ms": 6,
           "citation_any": true,
           "grounded": false,
           "cited": [
@@ -235,7 +235,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 6,
+          "latency_ms": 8,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -249,7 +249,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 10,
+          "latency_ms": 8,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -263,7 +263,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 7,
+          "latency_ms": 8,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -303,7 +303,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 8,
+          "latency_ms": 7,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -314,16 +314,14 @@
         {
           "id": "Q16",
           "type": "direct",
-          "status": "answered_with_conflict",
+          "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
           "latency_ms": 9,
           "citation_any": true,
           "grounded": true,
           "cited": [
-            "Remote Work Guidelines v? | 2. Working Hours",
-            "Expense Reimbursement SOP v1.2 | 4. Submission Process",
-            "Leave Policy v3.0 | 5. Applying for Leave"
+            "Remote Work Guidelines v? | 2. Working Hours"
           ]
         },
         {
@@ -332,7 +330,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 12,
+          "latency_ms": 9,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -345,7 +343,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 9,
+          "latency_ms": 7,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -358,7 +356,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 9,
+          "latency_ms": 7,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -385,7 +383,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 9,
+          "latency_ms": 8,
           "citation_any": false,
           "grounded": false,
           "cited": [
@@ -399,7 +397,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 7,
+          "latency_ms": 6,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -427,7 +425,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 6,
+          "latency_ms": 8,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -440,7 +438,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 7,
+          "latency_ms": 6,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -454,7 +452,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 10,
+          "latency_ms": 13,
           "citation_any": true,
           "grounded": false,
           "cited": [
@@ -468,7 +466,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 13,
+          "latency_ms": 14,
           "citation_any": true,
           "grounded": false,
           "cited": [
@@ -482,7 +480,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 11,
+          "latency_ms": 9,
           "citation_any": false,
           "grounded": false,
           "cited": [
@@ -508,7 +506,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 10,
+          "latency_ms": 11,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -522,7 +520,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 10,
+          "latency_ms": 12,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -532,16 +530,14 @@
         {
           "id": "Q32",
           "type": "version",
-          "status": "answered_with_conflict",
+          "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 11,
+          "latency_ms": 10,
           "citation_any": true,
           "grounded": true,
           "cited": [
-            "Leave Policy v3.0 | 3. Sick Leave",
-            "Leave Policy v3.0 | 5. Applying for Leave",
-            "Expense Reimbursement SOP v1.2 | 4. Submission Process"
+            "Leave Policy v3.0 | 3. Sick Leave"
           ]
         },
         {
@@ -578,7 +574,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 9,
+          "latency_ms": 6,
           "citation_any": false,
           "grounded": false,
           "cited": [
@@ -591,7 +587,7 @@
           "status": "answered_with_conflict",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 8,
+          "latency_ms": 9,
           "citation_any": true,
           "grounded": true,
           "cited": [
@@ -605,7 +601,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 15,
+          "latency_ms": 14,
           "citation_any": true,
           "grounded": false,
           "cited": [
@@ -631,7 +627,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 9,
+          "latency_ms": 10,
           "citation_any": true,
           "grounded": false,
           "cited": [
@@ -645,7 +641,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 7,
+          "latency_ms": 9,
           "citation_any": false,
           "grounded": false,
           "cited": [
@@ -659,7 +655,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "weak_evidence",
-          "latency_ms": 10,
+          "latency_ms": 8,
           "citation_any": null,
           "grounded": false,
           "cited": [
@@ -672,7 +668,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 8,
+          "latency_ms": 7,
           "citation_any": false,
           "grounded": false,
           "cited": [
@@ -699,7 +695,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "weak_evidence",
-          "latency_ms": 7,
+          "latency_ms": 6,
           "citation_any": null,
           "grounded": false,
           "cited": [
@@ -712,7 +708,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 10,
+          "latency_ms": 8,
           "citation_any": null,
           "grounded": null,
           "cited": [
@@ -739,7 +735,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "weak_evidence",
-          "latency_ms": 8,
+          "latency_ms": 9,
           "citation_any": null,
           "grounded": null,
           "cited": [
@@ -752,7 +748,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "weak_evidence",
-          "latency_ms": 8,
+          "latency_ms": 7,
           "citation_any": null,
           "grounded": null,
           "cited": [
@@ -765,7 +761,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 8,
+          "latency_ms": 10,
           "citation_any": null,
           "grounded": null,
           "cited": [
@@ -778,7 +774,7 @@
           "status": "answered",
           "answer_mode": "extractive",
           "abstain_reason": null,
-          "latency_ms": 7,
+          "latency_ms": 8,
           "citation_any": null,
           "grounded": null,
           "cited": [
@@ -792,7 +788,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "weak_evidence",
-          "latency_ms": 10,
+          "latency_ms": 7,
           "citation_any": null,
           "grounded": null,
           "cited": [
@@ -831,7 +827,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "weak_evidence",
-          "latency_ms": 6,
+          "latency_ms": 7,
           "citation_any": null,
           "grounded": null,
           "cited": [
@@ -844,7 +840,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "ambiguous_question",
-          "latency_ms": 9,
+          "latency_ms": 6,
           "citation_any": null,
           "grounded": null,
           "cited": []
@@ -855,7 +851,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "ambiguous_question",
-          "latency_ms": 8,
+          "latency_ms": 10,
           "citation_any": null,
           "grounded": null,
           "cited": []
@@ -866,7 +862,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "ambiguous_question",
-          "latency_ms": 6,
+          "latency_ms": 8,
           "citation_any": null,
           "grounded": null,
           "cited": []
@@ -877,7 +873,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "ambiguous_question",
-          "latency_ms": 6,
+          "latency_ms": 8,
           "citation_any": null,
           "grounded": null,
           "cited": []
@@ -888,7 +884,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "ambiguous_question",
-          "latency_ms": 5,
+          "latency_ms": 6,
           "citation_any": null,
           "grounded": null,
           "cited": []
@@ -910,7 +906,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "restricted_only",
-          "latency_ms": 7,
+          "latency_ms": 10,
           "citation_any": null,
           "grounded": null,
           "cited": []
@@ -918,16 +914,13 @@
         {
           "id": "Q62",
           "type": "restricted",
-          "status": "answered_with_conflict",
-          "answer_mode": "extractive",
-          "abstain_reason": null,
-          "latency_ms": 10,
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "restricted_only",
+          "latency_ms": 7,
           "citation_any": null,
           "grounded": null,
-          "cited": [
-            "Expense Reimbursement SOP v1.2 | 4. Submission Process",
-            "Leave Policy v3.0 | 5. Applying for Leave"
-          ]
+          "cited": []
         },
         {
           "id": "Q63",
@@ -935,7 +928,7 @@
           "status": "abstained",
           "answer_mode": "abstained",
           "abstain_reason": "restricted_only",
-          "latency_ms": 11,
+          "latency_ms": 10,
           "citation_any": null,
           "grounded": null,
           "cited": []

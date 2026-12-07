@@ -10,9 +10,13 @@ answer() pipeline:
   7. Confidence = 0.5·evidence + 0.3·citation validity + 0.2·(no version/conflict note), 0..1.
 Signature is frozen (ARCHITECTURE §4.1).
 """
+import logging
+
 from app.services import abstain, citations, extractive, llm_client
 from app.services.llm_client import LLMUnavailable
 from app.types import AnswerResult, Passage, VersionNote
+
+log = logging.getLogger("policylens.qa")
 
 DISCLAIMER = "Document-grounded information, not legal or compliance approval."
 MAX_PROMPT_PASSAGES = 6
@@ -162,5 +166,6 @@ def answer(
 
     text, cites, validity = citations.validate(reply, prompt_passages)
     if not text:
+        log.info("LLM answer had no verifiable sentence; using extractive answer")
         return _extractive(question, passages, notes)  # nothing the LLM said could be verified
     return _answered(question, text, cites, "llm", validity, prompt_passages, notes, model)
