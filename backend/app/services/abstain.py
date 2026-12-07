@@ -25,6 +25,11 @@ from app.types import Passage
 MIN_COSINE = 0.35  # below this the best passage is not semantically about the question
 BM25_ZERO = 1e-6  # "BM25 ≈ 0": no keyword of the question occurs in the passage
 MIN_COVERAGE = 0.30  # share of question content words that must appear in a top passage
+# When restricted documents outrank everything the user can see, a visible passage must cover at least
+# half of the question: otherwise it is a different topic that merely shares a few words (e.g. a data-breach
+# rule answering a Sev-1 incident question). No answerable employee question in data/eval_questions.csv has
+# any restricted match, so this only affects questions whose real answer is in a restricted document.
+MIN_COVERAGE_IF_RESTRICTED = 0.50
 MIN_CONTENT_WORDS = 3  # shorter questions are too vague to answer reliably
 COVERAGE_TOP_N = 3  # check the best of the top 3, so a slightly mis-ranked passage doesn't trigger a refusal
 MAX_TOPICS = 3  # candidate topics listed in a clarifying question
@@ -140,7 +145,7 @@ def gate(question: str, passages: list[Passage], filtered_restricted: int = 0) -
     Decision keys: abstain_reason, answer, missing_evidence, clarifying_question.
     """
     coverage, best, missing_words = best_coverage(question, passages)
-    visible_is_weak = _no_support(passages) or coverage < MIN_COVERAGE
+    visible_is_weak = _no_support(passages) or coverage < MIN_COVERAGE_IF_RESTRICTED
 
     if filtered_restricted > 0 and visible_is_weak:
         return _decision("restricted_only", RESTRICTED_ANSWER)

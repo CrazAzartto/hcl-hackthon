@@ -41,14 +41,25 @@ def _norm(s: str) -> str:
     return " ".join((s or "").lower().replace("§", "").split())
 
 
-def is_hit(passage: dict, expected_doc: str, expected_section: str) -> bool:
-    if _norm(expected_doc) not in _norm(passage["doc_title"]):
-        return False
-    if not expected_section:
+def _doc_matches(passage: dict, expected: str) -> bool:
+    """expected_doc is "<title> v<version>" for multi-version families, else the plain title."""
+    title, version = passage["doc_title"], passage.get("version")
+    return _norm(expected) in {_norm(title), _norm(f"{title} v{version}")}
+
+
+def _section_matches(passage: dict, expected: str) -> bool:
+    if not expected:
         return True
-    section = _norm(passage["section"])
-    exp = _norm(expected_section)
+    section, exp = _norm(passage["section"]), _norm(expected)
     return section.startswith(exp.rstrip(".") + ".") or section.startswith(exp + " ") or exp in section
+
+
+def is_hit(passage: dict, expected_doc: str, expected_section: str) -> bool:
+    """Two-doc rows (cross_doc) use " | " in both columns; a passage matching either pair is a hit."""
+    docs = [d.strip() for d in expected_doc.split("|")]
+    sections = [s.strip() for s in (expected_section or "").split("|")]
+    sections += [""] * (len(docs) - len(sections))
+    return any(_doc_matches(passage, d) and _section_matches(passage, s) for d, s in zip(docs, sections))
 
 
 def eval_retrieval(client) -> tuple[dict, list[dict]]:
