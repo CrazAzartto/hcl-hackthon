@@ -72,5 +72,16 @@ def test_restricted_only_when_visible_evidence_is_weak():
     assert d["abstain_reason"] == "restricted_only"
 
 
+def test_partial_visible_match_with_restricted_matches_abstains():
+    # Real demo bug: the employee's Sev-1 question matched a data-breach rule on 2 of 6 words (33 %),
+    # enough for weak_evidence (30 %) but the real answer is in a restricted SOP.
+    breach = make_passage(text="Any suspected personal data breach must be reported within 24 hours; "
+                               "the officer decides whether regulators must be notified.",
+                          title="Data Protection Policy", section="4. Data Breaches")
+    q = "Who must be notified within 1 hour of a Sev-1 security incident?"
+    assert abstain.gate(q, [breach], filtered_restricted=0) is None  # without restricted matches: unchanged
+    assert abstain.gate(q, [breach], filtered_restricted=6)["abstain_reason"] == "restricted_only"
+
+
 def test_strong_visible_evidence_beats_restricted_count():
     assert abstain.gate(QUESTION, [make_passage()], filtered_restricted=1) is None
