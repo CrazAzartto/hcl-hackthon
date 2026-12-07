@@ -17,6 +17,7 @@ export type ErrorCode =
   | "NOT_FOUND"
   | "CONFLICT"
   | "UNPROCESSABLE_DOCUMENT"
+  | "RATE_LIMITED"
   | "INTERNAL";
 
 // ---------- 6.1 Auth ----------
