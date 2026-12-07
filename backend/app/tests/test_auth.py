@@ -90,18 +90,21 @@ def test_role_comes_from_database_not_token(client):
 
 
 # ---------- role guards (ARCHITECTURE §8) ----------
+# Uses a document id that never exists, so an allowed DELETE/PATCH can't change the shared test DB.
+MISSING_DOC = 999_999
+
 def test_employee_is_forbidden_from_admin_and_auditor_routes(client, emp):
     assert client.get("/api/metrics", headers=emp).status_code == 403
     assert client.get("/api/queries", headers=emp).status_code == 403
-    assert client.delete("/api/documents/1", headers=emp).status_code == 403
-    assert client.patch("/api/documents/1", json={"status": "superseded"}, headers=emp).status_code == 403
+    assert client.delete(f"/api/documents/{MISSING_DOC}", headers=emp).status_code == 403
+    assert client.patch(f"/api/documents/{MISSING_DOC}", json={"status": "superseded"}, headers=emp).status_code == 403
 
 
 def test_auditor_passes_auditor_guard_but_not_admin_guard(client, aud):
     assert client.get("/api/metrics", headers=aud).status_code != 403
     assert client.get("/api/queries", headers=aud).status_code != 403
-    assert client.delete("/api/documents/1", headers=aud).status_code == 403
+    assert client.delete(f"/api/documents/{MISSING_DOC}", headers=aud).status_code == 403
 
 
 def test_admin_passes_admin_guard(client, admin):
-    assert client.delete("/api/documents/1", headers=admin).status_code != 403
+    assert client.delete(f"/api/documents/{MISSING_DOC}", headers=admin).status_code != 403
