@@ -169,3 +169,21 @@ api/, vercel.json     Vercel deployment entry point
 - Thresholds such as the 0.35 similarity cut-off were tuned on a small corpus.
 - The confidence score is a simple weighted rule, not a probability.
 - Answers are document-grounded information, not legal or compliance approval.
+
+## Requirements coverage
+
+How each functional requirement from [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) maps to the built feature and the code.
+Worked examples from the live site are in [docs/EXAMPLES.md](docs/EXAMPLES.md); measured results and limits are in
+[docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md).
+
+| FR | Feature | Main files |
+|---|---|---|
+| FR-01 | Upload PDF/DOCX/TXT, extract text with pages and headings, store title, version, effective date, status | `backend/app/services/parsers.py`, `sections.py`, `ingest.py`, `routers/documents.py`, `frontend/src/pages/Upload.tsx`, `Library.tsx` |
+| FR-02 | Section-aware chunking, hybrid retrieval (BM25 + embeddings, BM25 only when hosted) | `services/chunker.py`, `bm25_index.py`, `embeddings.py`, `retrieval.py`, `routers/search.py` |
+| FR-03 | Grounded answer with citations (document, version, section, page), citation check, extractive fallback | `services/qa.py`, `llm_client.py`, `citations.py`, `extractive.py`, `routers/ask.py`, `frontend/src/pages/Ask.tsx`, `DocumentDetail.tsx` |
+| FR-04 | Prefer the current approved version; flag superseded, future-dated, unknown-version and conflicting passages | `services/versions.py`, `frontend/src/pages/Versions.tsx`, `components/ask/` |
+| FR-05 | Compare two versions or two documents, optionally on one topic | `services/compare.py`, `routers/compare.py`, `frontend/src/pages/Compare.tsx` |
+| FR-06 | Refuse or ask a clarifying question when evidence is missing, weak, ambiguous or restricted | `services/abstain.py`, `services/qa.py` |
+| FR-07 | Role-based visibility, filtered before retrieval; restricted text never reaches employees or the logs | `services/access.py`, `routers/auth.py`, `backend/app/auth.py` |
+| FR-08 | Audit log of question, passages, answer, citations and feedback | `services/audit.py`, `routers/queries.py`, `frontend/src/pages/Audit.tsx` |
+| FR-09 | Offline evaluation and metrics page | `eval/eval_retrieval.py`, `eval/eval_answers.py`, `eval/results/`, `routers/metrics.py`, `frontend/src/pages/Metrics.tsx` |
