@@ -416,7 +416,7 @@ Corpus text writes money as `INR 2,000` (not the ₹ symbol — fpdf2's built-in
 Stateless API → more workers; SQLite → Postgres (env var); vectors → **pgvector** + BM25 → Postgres full-text when corpus > ~100k chunks; ingestion of large batches → background job; per-family version index keeps resolution O(versions). Same module boundaries.
 
 ## 12. Deployment
-Demo: local `uvicorn app.main:app` + `npm run dev`. P2: Render (API) + Vercel (UI) + Neon Postgres.
+Local: `uvicorn app.main:app` + `npm run dev`. Hosted: one Vercel project — React static build + FastAPI as a Python function at `/api` (`api/index.py`, BM25-only) + Neon Postgres; see `docs/DEPLOYMENT.md`.
 
 ## 13. Limitations (honest)
 Synthetic small corpus; extractive mode cannot refuse as precisely as LLM mode; heading detection is heuristic (odd layouts break sections); no OCR; conflict detector only catches numeric conflicts; citation validator is lexical, not semantic entailment; English only.

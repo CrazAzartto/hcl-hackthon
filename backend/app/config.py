@@ -6,6 +6,10 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     database_url: str = "sqlite:///./policy.db"
+    # Set automatically by Vercel's Neon integration: the direct (non-pooled) connection. Preferred when
+    # present — PgBouncer transaction pooling breaks session advisory locks (seed_if_empty) and is not
+    # needed at demo scale.
+    database_url_unpooled: str = ""
     jwt_secret: str = "change-me-in-env"
     jwt_expire_hours: int = 8
 
@@ -22,6 +26,8 @@ class Settings(BaseSettings):
     models_cache: str = "./models_cache"
     # Set to true to skip loading MiniLM (BM25-only retrieval) — handy for fast tests.
     disable_embeddings: bool = False
+    # Deployment (Vercel): create tables + demo users + corpus on first start if the DB is empty.
+    auto_seed: bool = False
 
     @property
     def llm_enabled(self) -> bool:
