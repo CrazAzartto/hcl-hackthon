@@ -83,3 +83,11 @@ def test_blank_question_is_422(client, emp):
 
 def test_ask_requires_auth(client):
     assert client.post("/api/ask", json={"question": "anything"}).status_code == 401
+
+
+def test_refusal_carries_no_version_notes(client, emp):
+    r = client.post("/api/ask", json={"question": "Does the company match my provident fund contributions?"}, headers=emp)
+    body = r.json()
+    assert r.status_code == 200
+    if body["status"] == "abstained":
+        assert body["version_notes"] == []

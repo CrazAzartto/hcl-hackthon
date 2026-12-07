@@ -102,7 +102,8 @@ def _abstained(decision: dict, notes: list[VersionNote], conf: float, cites: lis
         status="abstained", answer_mode="abstained", answer=decision["answer"],
         abstain_reason=decision["abstain_reason"], missing_evidence=decision.get("missing_evidence"),
         clarifying_question=decision.get("clarifying_question"), citations=cites or [],
-        confidence=round(_clamp(conf), 2), version_notes=notes, conflicts=[], model=model,
+        # No version notes on a refusal: they describe passages we did not use and only clutter the reply.
+        confidence=round(_clamp(conf), 2), version_notes=[], conflicts=[], model=model,
     )
 
 

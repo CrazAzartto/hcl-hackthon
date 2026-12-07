@@ -10,6 +10,25 @@ HR policy Q&A assistant (hackathon Use Case 2). Every number below comes from a 
 
 The answer run reflects both recent fixes (restricted-only refusal threshold, related-heading conflict check). The earlier answer run (08:22:44, before the fixes) is quoted only in the before/after table in §5.3.
 
+## 0. Latest run (2026-12-07 09:08–09:09 UTC, after the plural-folding + per-document cap fix)
+
+Sunny's retrieval change (BM25 tokenizer folds plurals, at most 3 chunks per document in the top-k) is merged and deployed.
+Re-run on that code, same setups as below; files in `eval/results/` are from this run.
+
+| Metric | Before (sections 1–5) | **Latest** | File |
+|---|---|---|---|
+| Retrieval recall@1 / @5 / MRR — hybrid | 0.795 / 1.0 / 0.874 | **0.886 / 1.0 / 0.930** | `retrieval.json` |
+| Retrieval recall@1 / @5 / MRR — BM25 only (hosted) | 0.727 / 0.909 / 0.801 | **0.841 / 0.977 / 0.898** | `retrieval_bm25.json` |
+| Citation correctness (any / all) | 0.78 / 0.707 | **0.881 / 0.81** | `answers.json` (extractive) |
+| Grounded accuracy | 0.568 | **0.705** | `answers.json` |
+| Abstention precision / recall | 0.833 / 0.789 | **0.882 / 0.789** (15 TP, 2 FP, 4 FN) | `answers.json` |
+| Conflict detection | 0.667 (2/3, Q35 missed) | **1.0 (3/3)**, 1 unexpected conflict | `answers.json` |
+| Restricted leakage | 0 / 20 | **0 / 20** | both retrieval files |
+
+The answer numbers are still **extractive mode** (no LLM key in the eval environment). The hosted API now runs with the
+LLM on (Groq `openai/gpt-oss-120b`); LLM-mode accuracy is **not measured** — see §6. Sections 1–5 below describe the
+earlier run in detail and are kept for the before/after story.
+
 ## 1. Summary
 
 **Mode of the headline numbers:** answers = extractive mode, no LLM, BM25-only retrieval (the same setup as the hosted Vercel version). Retrieval is shown for both hybrid and BM25-only.
