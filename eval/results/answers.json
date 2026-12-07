@@ -1,0 +1,947 @@
+{
+  "run_at": "2026-12-07T08:22:44+00:00",
+  "embeddings": "off",
+  "primary_mode": "extractive",
+  "summary": {
+    "citation_correctness": 0.78,
+    "citation_correctness_all": 0.707,
+    "grounded_accuracy": 0.568,
+    "abstention_precision": 0.824,
+    "abstention_recall": 0.737,
+    "conflict_detection_rate": 0.667,
+    "llm_share": 0.0,
+    "latency_p50_ms": 8,
+    "latency_p95_ms": 13,
+    "n_questions": 63
+  },
+  "runs": {
+    "extractive": {
+      "citation_correctness": 0.78,
+      "citation_correctness_all": 0.707,
+      "grounded_accuracy": 0.568,
+      "abstention_precision": 0.824,
+      "abstention_recall": 0.737,
+      "conflict_detection_rate": 0.667,
+      "llm_share": 0.0,
+      "latency_p50_ms": 8,
+      "latency_p95_ms": 13,
+      "n_questions": 63,
+      "n_answerable": 44,
+      "n_answerable_answered": 41,
+      "abstention_counts": {
+        "tp": 14,
+        "fp": 3,
+        "fn": 5
+      },
+      "unexpected_conflicts": 3,
+      "by_type": {
+        "direct": {
+          "n": 25,
+          "answered": 23,
+          "answered_with_conflict": 1,
+          "abstained": 1,
+          "llm": 0,
+          "citation_any": 20,
+          "grounded": 18
+        },
+        "version": {
+          "n": 8,
+          "answered": 7,
+          "answered_with_conflict": 1,
+          "abstained": 0,
+          "llm": 0,
+          "citation_any": 7,
+          "grounded": 5
+        },
+        "conflict": {
+          "n": 3,
+          "answered": 1,
+          "answered_with_conflict": 2,
+          "abstained": 0,
+          "llm": 0,
+          "citation_any": 2,
+          "grounded": 2
+        },
+        "cross_doc": {
+          "n": 3,
+          "answered": 3,
+          "answered_with_conflict": 0,
+          "abstained": 0,
+          "llm": 0,
+          "citation_any": 3,
+          "grounded": 0
+        },
+        "compare": {
+          "n": 5,
+          "answered": 3,
+          "answered_with_conflict": 0,
+          "abstained": 2,
+          "llm": 0,
+          "citation_any": 0,
+          "grounded": 0
+        },
+        "unanswerable": {
+          "n": 10,
+          "answered": 4,
+          "answered_with_conflict": 0,
+          "abstained": 6,
+          "llm": 0,
+          "citation_any": null,
+          "grounded": null
+        },
+        "ambiguous": {
+          "n": 6,
+          "answered": 0,
+          "answered_with_conflict": 0,
+          "abstained": 6,
+          "llm": 0,
+          "citation_any": null,
+          "grounded": null
+        },
+        "restricted": {
+          "n": 3,
+          "answered": 0,
+          "answered_with_conflict": 1,
+          "abstained": 2,
+          "llm": 0,
+          "citation_any": null,
+          "grounded": null
+        }
+      },
+      "questions": [
+        {
+          "id": "Q01",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 28,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Travel Policy v2.0 | 3. Booking",
+            "Travel Policy v2.0 | 2. Scope"
+          ]
+        },
+        {
+          "id": "Q02",
+          "type": "direct",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "weak_evidence",
+          "latency_ms": 14,
+          "citation_any": null,
+          "grounded": false,
+          "cited": [
+            "Procurement Policy v2.2 | 2. Approval Thresholds"
+          ]
+        },
+        {
+          "id": "Q03",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 9,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Travel Policy v2.0 | 7. Travel Advances"
+          ]
+        },
+        {
+          "id": "Q04",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 11,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Travel Policy v2.0 | 4. Claims Submission",
+            "Travel Policy v2.0 | 7. Travel Advances"
+          ]
+        },
+        {
+          "id": "Q05",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 11,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Procurement Policy v2.2 | 4. Vendor Onboarding"
+          ]
+        },
+        {
+          "id": "Q06",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 9,
+          "citation_any": false,
+          "grounded": false,
+          "cited": [
+            "Remote Work Guidelines v? | 3. Equipment",
+            "Remote Work Guidelines v? | Document header"
+          ]
+        },
+        {
+          "id": "Q07",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 10,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Expense Reimbursement SOP v1.2 | 4. Submission Process"
+          ]
+        },
+        {
+          "id": "Q08",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 8,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Expense Reimbursement SOP v1.2 | 5. Payment"
+          ]
+        },
+        {
+          "id": "Q09",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 7,
+          "citation_any": true,
+          "grounded": false,
+          "cited": [
+            "Expense Reimbursement SOP v1.2 | 6. Audit"
+          ]
+        },
+        {
+          "id": "Q10",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 6,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Information Security Incident Response SOP v1.0 | 5. Post-Incident Review",
+            "Information Security Incident Response SOP v1.0 | 1. Purpose"
+          ]
+        },
+        {
+          "id": "Q11",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 10,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Leave Policy v3.0 | 3. Sick Leave",
+            "Leave Policy v3.0 | 2. Annual Leave"
+          ]
+        },
+        {
+          "id": "Q12",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 7,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Leave Policy v3.0 | 4. Parental Leave"
+          ]
+        },
+        {
+          "id": "Q13",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 7,
+          "citation_any": false,
+          "grounded": false,
+          "cited": [
+            "Data Protection and Privacy Policy v1.5 | 2. Data Classification",
+            "Data Protection and Privacy Policy v1.5 | 5. Data Subject Requests"
+          ]
+        },
+        {
+          "id": "Q14",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 8,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Expense Reimbursement SOP v1.2 | 2. Eligible Expenses"
+          ]
+        },
+        {
+          "id": "Q15",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 8,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Remote Work Guidelines v? | 1. Eligibility",
+            "IT Acceptable Use Policy v2.0 | 4. Personal Use"
+          ]
+        },
+        {
+          "id": "Q16",
+          "type": "direct",
+          "status": "answered_with_conflict",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 9,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Remote Work Guidelines v? | 2. Working Hours",
+            "Expense Reimbursement SOP v1.2 | 4. Submission Process",
+            "Leave Policy v3.0 | 5. Applying for Leave"
+          ]
+        },
+        {
+          "id": "Q17",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 12,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Remote Work Guidelines v? | 3. Equipment"
+          ]
+        },
+        {
+          "id": "Q18",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 9,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Code of Conduct v4.1 | 3. Gifts and Hospitality"
+          ]
+        },
+        {
+          "id": "Q19",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 9,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Code of Conduct v4.1 | 2. Conflicts of Interest"
+          ]
+        },
+        {
+          "id": "Q20",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 6,
+          "citation_any": false,
+          "grounded": false,
+          "cited": [
+            "Remote Work Guidelines v? | 3. Equipment",
+            "Travel Policy v2.0 | 1. Purpose"
+          ]
+        },
+        {
+          "id": "Q21",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 9,
+          "citation_any": false,
+          "grounded": false,
+          "cited": [
+            "Remote Work Guidelines v? | 3. Equipment",
+            "Remote Work Guidelines v? | Document header"
+          ]
+        },
+        {
+          "id": "Q22",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 7,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Data Protection and Privacy Policy v1.5 | 3. Retention",
+            "Data Protection and Privacy Policy v1.5 | 1. Purpose"
+          ]
+        },
+        {
+          "id": "Q23",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 7,
+          "citation_any": true,
+          "grounded": false,
+          "cited": [
+            "Procurement Policy v2.2 | 3. Quotations",
+            "Procurement Policy v2.2 | 2. Approval Thresholds"
+          ]
+        },
+        {
+          "id": "Q24",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 6,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Information Security Incident Response SOP v1.0 | 3. Escalation"
+          ]
+        },
+        {
+          "id": "Q25",
+          "type": "direct",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 7,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Whistleblower Investigation Procedure v1.0 | 4. Findings",
+            "Whistleblower Investigation Procedure v1.0 | 3. Investigation"
+          ]
+        },
+        {
+          "id": "Q26",
+          "type": "version",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 10,
+          "citation_any": true,
+          "grounded": false,
+          "cited": [
+            "Travel Policy v2.0 | 4. Claims Submission",
+            "Expense Reimbursement SOP v1.2 | 4. Submission Process"
+          ]
+        },
+        {
+          "id": "Q27",
+          "type": "version",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 13,
+          "citation_any": true,
+          "grounded": false,
+          "cited": [
+            "Travel Policy v2.0 | 4. Claims Submission",
+            "Travel Policy v2.0 | 7. Travel Advances"
+          ]
+        },
+        {
+          "id": "Q28",
+          "type": "version",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 11,
+          "citation_any": false,
+          "grounded": false,
+          "cited": [
+            "Travel Policy v2.0 | 1. Purpose"
+          ]
+        },
+        {
+          "id": "Q29",
+          "type": "version",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 8,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Leave Policy v3.0 | 6. Leave Without Pay"
+          ]
+        },
+        {
+          "id": "Q30",
+          "type": "version",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 10,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Leave Policy v3.0 | 2. Annual Leave",
+            "Leave Policy v3.0 | 3. Sick Leave"
+          ]
+        },
+        {
+          "id": "Q31",
+          "type": "version",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 10,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Leave Policy v3.0 | 2. Annual Leave"
+          ]
+        },
+        {
+          "id": "Q32",
+          "type": "version",
+          "status": "answered_with_conflict",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 11,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Leave Policy v3.0 | 3. Sick Leave",
+            "Leave Policy v3.0 | 5. Applying for Leave",
+            "Expense Reimbursement SOP v1.2 | 4. Submission Process"
+          ]
+        },
+        {
+          "id": "Q33",
+          "type": "version",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 10,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Leave Policy v3.0 | 4. Parental Leave"
+          ]
+        },
+        {
+          "id": "Q34",
+          "type": "conflict",
+          "status": "answered_with_conflict",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 8,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Travel Policy v2.0 | 6. Meals and Allowances",
+            "Travel Policy v2.0 | 7. Travel Advances",
+            "Expense Reimbursement SOP v1.2 | 3. Meal Limits"
+          ]
+        },
+        {
+          "id": "Q35",
+          "type": "conflict",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 9,
+          "citation_any": false,
+          "grounded": false,
+          "cited": [
+            "Expense Reimbursement SOP v1.2 | Expense Reimbursement SOP"
+          ]
+        },
+        {
+          "id": "Q36",
+          "type": "conflict",
+          "status": "answered_with_conflict",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 8,
+          "citation_any": true,
+          "grounded": true,
+          "cited": [
+            "Expense Reimbursement SOP v1.2 | 3. Meal Limits",
+            "Travel Policy v2.0 | 6. Meals and Allowances"
+          ]
+        },
+        {
+          "id": "Q37",
+          "type": "cross_doc",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 15,
+          "citation_any": true,
+          "grounded": false,
+          "cited": [
+            "Expense Reimbursement SOP v1.2 | 6. Audit"
+          ]
+        },
+        {
+          "id": "Q38",
+          "type": "cross_doc",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 9,
+          "citation_any": true,
+          "grounded": false,
+          "cited": [
+            "Procurement Policy v2.2 | 5. Conflicts"
+          ]
+        },
+        {
+          "id": "Q39",
+          "type": "cross_doc",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 9,
+          "citation_any": true,
+          "grounded": false,
+          "cited": [
+            "Remote Work Guidelines v? | 4. Security",
+            "Travel Policy v2.0 | 1. Purpose"
+          ]
+        },
+        {
+          "id": "Q40",
+          "type": "compare",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 7,
+          "citation_any": false,
+          "grounded": false,
+          "cited": [
+            "Travel Policy v2.0 | Document header",
+            "Travel Policy v2.0 | 1. Purpose"
+          ]
+        },
+        {
+          "id": "Q41",
+          "type": "compare",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "weak_evidence",
+          "latency_ms": 10,
+          "citation_any": null,
+          "grounded": false,
+          "cited": [
+            "Remote Work Guidelines v? | 3. Equipment"
+          ]
+        },
+        {
+          "id": "Q42",
+          "type": "compare",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 8,
+          "citation_any": false,
+          "grounded": false,
+          "cited": [
+            "Travel Policy v2.0 | Document header",
+            "Travel Policy v2.0 | 1. Purpose"
+          ]
+        },
+        {
+          "id": "Q43",
+          "type": "compare",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 8,
+          "citation_any": false,
+          "grounded": false,
+          "cited": [
+            "Leave Policy v3.0 | Leave Policy"
+          ]
+        },
+        {
+          "id": "Q44",
+          "type": "compare",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "weak_evidence",
+          "latency_ms": 7,
+          "citation_any": null,
+          "grounded": false,
+          "cited": [
+            "Leave Policy v3.0 | 4. Parental Leave"
+          ]
+        },
+        {
+          "id": "Q45",
+          "type": "unanswerable",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 10,
+          "citation_any": null,
+          "grounded": null,
+          "cited": [
+            "Travel Policy v2.0 | 5. Exceptions"
+          ]
+        },
+        {
+          "id": "Q46",
+          "type": "unanswerable",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 7,
+          "citation_any": null,
+          "grounded": null,
+          "cited": [
+            "Leave Policy v3.0 | 3. Sick Leave",
+            "Leave Policy v3.0 | 2. Annual Leave"
+          ]
+        },
+        {
+          "id": "Q47",
+          "type": "unanswerable",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "weak_evidence",
+          "latency_ms": 8,
+          "citation_any": null,
+          "grounded": null,
+          "cited": [
+            "Remote Work Guidelines v? | 1. Eligibility"
+          ]
+        },
+        {
+          "id": "Q48",
+          "type": "unanswerable",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "weak_evidence",
+          "latency_ms": 8,
+          "citation_any": null,
+          "grounded": null,
+          "cited": [
+            "IT Acceptable Use Policy v2.0 | 4. Personal Use"
+          ]
+        },
+        {
+          "id": "Q49",
+          "type": "unanswerable",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 8,
+          "citation_any": null,
+          "grounded": null,
+          "cited": [
+            "Remote Work Guidelines v? | 1. Eligibility"
+          ]
+        },
+        {
+          "id": "Q50",
+          "type": "unanswerable",
+          "status": "answered",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 7,
+          "citation_any": null,
+          "grounded": null,
+          "cited": [
+            "Leave Policy v3.0 | 2. Annual Leave",
+            "Remote Work Guidelines v? | Document header"
+          ]
+        },
+        {
+          "id": "Q51",
+          "type": "unanswerable",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "weak_evidence",
+          "latency_ms": 10,
+          "citation_any": null,
+          "grounded": null,
+          "cited": [
+            "IT Acceptable Use Policy v2.0 | 4. Personal Use"
+          ]
+        },
+        {
+          "id": "Q52",
+          "type": "unanswerable",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "weak_evidence",
+          "latency_ms": 7,
+          "citation_any": null,
+          "grounded": null,
+          "cited": [
+            "Expense Reimbursement SOP v1.2 | 4. Submission Process"
+          ]
+        },
+        {
+          "id": "Q53",
+          "type": "unanswerable",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "weak_evidence",
+          "latency_ms": 6,
+          "citation_any": null,
+          "grounded": null,
+          "cited": [
+            "Expense Reimbursement SOP v1.2 | 3. Meal Limits"
+          ]
+        },
+        {
+          "id": "Q54",
+          "type": "unanswerable",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "weak_evidence",
+          "latency_ms": 6,
+          "citation_any": null,
+          "grounded": null,
+          "cited": [
+            "Expense Reimbursement SOP v1.2 | 3. Meal Limits"
+          ]
+        },
+        {
+          "id": "Q55",
+          "type": "ambiguous",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "ambiguous_question",
+          "latency_ms": 9,
+          "citation_any": null,
+          "grounded": null,
+          "cited": []
+        },
+        {
+          "id": "Q56",
+          "type": "ambiguous",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "ambiguous_question",
+          "latency_ms": 8,
+          "citation_any": null,
+          "grounded": null,
+          "cited": []
+        },
+        {
+          "id": "Q57",
+          "type": "ambiguous",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "ambiguous_question",
+          "latency_ms": 6,
+          "citation_any": null,
+          "grounded": null,
+          "cited": []
+        },
+        {
+          "id": "Q58",
+          "type": "ambiguous",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "ambiguous_question",
+          "latency_ms": 6,
+          "citation_any": null,
+          "grounded": null,
+          "cited": []
+        },
+        {
+          "id": "Q59",
+          "type": "ambiguous",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "ambiguous_question",
+          "latency_ms": 5,
+          "citation_any": null,
+          "grounded": null,
+          "cited": []
+        },
+        {
+          "id": "Q60",
+          "type": "ambiguous",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "ambiguous_question",
+          "latency_ms": 8,
+          "citation_any": null,
+          "grounded": null,
+          "cited": []
+        },
+        {
+          "id": "Q61",
+          "type": "restricted",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "restricted_only",
+          "latency_ms": 7,
+          "citation_any": null,
+          "grounded": null,
+          "cited": []
+        },
+        {
+          "id": "Q62",
+          "type": "restricted",
+          "status": "answered_with_conflict",
+          "answer_mode": "extractive",
+          "abstain_reason": null,
+          "latency_ms": 10,
+          "citation_any": null,
+          "grounded": null,
+          "cited": [
+            "Expense Reimbursement SOP v1.2 | 4. Submission Process",
+            "Leave Policy v3.0 | 5. Applying for Leave"
+          ]
+        },
+        {
+          "id": "Q63",
+          "type": "restricted",
+          "status": "abstained",
+          "answer_mode": "abstained",
+          "abstain_reason": "restricted_only",
+          "latency_ms": 11,
+          "citation_any": null,
+          "grounded": null,
+          "cited": []
+        }
+      ]
+    },
+    "llm": null
+  }
+}

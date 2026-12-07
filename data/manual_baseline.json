@@ -1,0 +1,8 @@
+{
+  "status": "not_measured",
+  "median_s": null,
+  "samples_s": [],
+  "method": "Two team members each time how long it takes to find and quote the answer to the same 10 questions by reading the policy PDFs/DOCX directly (no search tool, Ctrl+F allowed). Start the timer when the question is read, stop when the answer + section is written down. median_s = median of all samples.",
+  "questions": ["Q01", "Q07", "Q13", "Q18", "Q21", "Q26", "Q28", "Q30", "Q34", "Q36"],
+  "how_to_fill": "Add each time in seconds to samples_s, set median_s to their median and status to measured."
+}

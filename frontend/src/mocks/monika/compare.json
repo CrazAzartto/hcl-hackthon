@@ -37,6 +37,6 @@
       "chunk_a": 14, "chunk_b": null
     }
   ],
-  "summary": "The claim submission deadline was shortened from 30 days (v1.0 §4) to 15 days (v2.0 §4) [A1][B1]. Version 2.0 adds an exceptions clause requiring department-head approval [B2] and removes the flat per diem [A2].",
+  "summary": "The claim submission deadline was shortened from 30 days (v1.0 §4) to 15 days (v2.0 §4) [A1][B1]. Version 2.0 adds an exceptions clause requiring department-head approval [B2] and removes the flat per diem [A3].",
   "summary_mode": "llm"
 }

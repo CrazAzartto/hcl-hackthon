@@ -332,7 +332,7 @@ Rules: if the new doc is approved **and already effective (effective_date ≤ to
                     "grounded_accuracy": 0.85, "abstention_precision": 0.9, "abstention_recall": 0.83,
                     "restricted_leak_rate": 0.0, "current_version_rate": 0.95 } }
 ```
-`offline_eval` merges `eval/results/retrieval.json` (Sunny) + `answers.json` (Monika). `assisted_median_s` = median server latency of `/ask` (from `queries.latency_ms`); `manual_baseline_median_s` from `data/manual_baseline.json`.
+`offline_eval` merges `eval/results/retrieval.json` (Sunny) + `answers.json` (Monika). `assisted_median_s` = median server latency of `/ask` (from `queries.latency_ms`); `manual_baseline_median_s` from `data/manual_baseline.json`. Fields that may be `null`: `time_to_answer.manual_baseline_median_s` (baseline not measured yet), `offline_eval` (no eval results) and any field inside `offline_eval` whose result file/key is missing — the UI shows "—" / "not measured", never a made-up number.
 
 **Mock rule:** each dev keeps `frontend/src/mocks/<name>/*.json` copied from these examples; `VITE_USE_MOCKS=true` switch.
 
