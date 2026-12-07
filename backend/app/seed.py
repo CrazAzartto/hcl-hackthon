@@ -65,6 +65,36 @@ def ingest_all(db, admin_id: int) -> None:
               f"{len(doc.chunks)} chunks{flag}")
 
 
+SEED_LOCK_ID = 727_001  # any constant; Postgres advisory lock so two cold starts don't seed twice
+
+
+def seed_if_empty() -> bool:
+    """Deployment start-up (AUTO_SEED=true): create tables, then users + corpus only if there are no users.
+    Never drops anything, so it is safe on every cold start. Returns True if it seeded."""
+    from sqlalchemy import text
+
+    from app.db import init_db
+
+    is_pg = engine.dialect.name == "postgresql"
+    with engine.connect() as lock:
+        if is_pg:
+            # Lock BEFORE creating tables: two cold-starting instances racing on CREATE TABLE
+            # fail with a duplicate pg_type error.
+            lock.execute(text("SELECT pg_advisory_lock(:k)"), {"k": SEED_LOCK_ID})
+            lock.commit()
+        try:
+            init_db()
+            with SessionLocal() as db:
+                if db.query(User).count():
+                    return False
+                admin_id = create_users(db)
+                ingest_all(db, admin_id)
+                return True
+        finally:
+            if is_pg:
+                lock.execute(text("SELECT pg_advisory_unlock(:k)"), {"k": SEED_LOCK_ID})
+
+
 def main() -> None:
     reset_db()
     with SessionLocal() as db:

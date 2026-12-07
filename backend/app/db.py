@@ -6,8 +6,19 @@ from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from app.config import settings
 
-_connect_args = {"check_same_thread": False} if settings.database_url.startswith("sqlite") else {}
-engine = create_engine(settings.database_url, connect_args=_connect_args)
+def normalize_url(url: str) -> str:
+    """Hosted Postgres (Neon / Vercel) hands out `postgres://` or `postgresql://` URLs; SQLAlchemy needs
+    the driver name, so point them at psycopg 3. SQLite and explicit `postgresql+driver://` pass through."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
+
+
+DATABASE_URL = normalize_url(settings.database_url_unpooled or settings.database_url)
+_connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
+# pool_pre_ping: serverless instances sleep, and Neon closes idle connections — test before use.
+engine = create_engine(DATABASE_URL, connect_args=_connect_args, pool_pre_ping=True)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
 

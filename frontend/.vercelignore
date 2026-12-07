@@ -1,0 +1,5 @@
+# Frontend Vercel project (deployed from frontend/). VITE_* values come from the project's env vars.
+node_modules
+dist
+.env
+.env.*
