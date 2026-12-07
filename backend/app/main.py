@@ -1,4 +1,4 @@
-"""PolicyLens API — FastAPI modular monolith. Run: uvicorn app.main:app --reload (from backend/)."""
+"""PolicyLens API — FastAPI modular monolith. Run: uvicorn app.main:app --reload (from backend/). Owner: Monika (Member 1 – Backend & System Integration)."""
 import logging
 from contextlib import asynccontextmanager
 
@@ -19,6 +19,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     init_db()
+    embeddings.available()  # load MiniLM at startup so the first upload/search isn't slow
     yield
 
 

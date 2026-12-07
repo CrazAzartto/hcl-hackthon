@@ -1,4 +1,4 @@
-"""Shared test setup: temp SQLite DB, no embedding model download, no LLM key."""
+"""Shared test setup: temp SQLite DB, no embedding model download, no LLM key. Owner: Monika (Member 1 – Backend & System Integration)."""
 import os
 import tempfile
 
@@ -15,10 +15,13 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 @pytest.fixture(scope="session")
 def client():
+    from app.db import SessionLocal
     from app.main import app
-    from app.seed import main as seed
+    from app.seed import create_users, reset_db
 
-    seed()
+    reset_db()  # users only; ingestion tests upload their own small files
+    with SessionLocal() as db:
+        create_users(db)
     with TestClient(app) as c:
         yield c
 

@@ -1,4 +1,4 @@
-"""SQLAlchemy tables — exactly ARCHITECTURE.md §5."""
+"""SQLAlchemy tables — exactly ARCHITECTURE.md §5. Owner: Monika (Member 1 – Backend & System Integration)."""
 from datetime import date, datetime, timezone
 
 from sqlalchemy import JSON, Boolean, Date, DateTime, Float, ForeignKey, Index, Integer, LargeBinary, String, Text

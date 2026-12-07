@@ -1,0 +1,14 @@
+{
+  "query_id": 123,
+  "status": "abstained",
+  "answer_mode": "abstained",
+  "answer": "I can't answer from documents available to you.",
+  "abstain_reason": "restricted_only",
+  "citations": [],
+  "confidence": 0.0,
+  "version_notes": [],
+  "conflicts": [],
+  "passages": [],
+  "disclaimer": "Document-grounded information, not legal or compliance approval.",
+  "latency_ms": 180
+}

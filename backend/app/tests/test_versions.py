@@ -361,3 +361,47 @@ def test_unrecognised_status_alone_is_flagged():
     kept, notes = _resolve_at([odd], TODAY)
     assert kept == [odd]
     assert kinds(notes) == ["unknown_version"]
+
+
+# ------------------------------------------------------------------ drop_superseded=False (/search with include_superseded)
+def test_keep_superseded_when_asked_but_still_flag_it():
+    old = passage(21, family="NX-PUR-002", version="1.0", effective_date="2023-03-01", status="Superseded", rank=1)
+    new = passage(22, family="NX-PUR-002", version="2.0", effective_date="2026-01-01", status="Current", rank=2)
+    kept, notes = _resolve_at([old, new], TODAY, drop_superseded=False)
+    assert kept == [old, new]  # both versions returned, original ranks kept
+    assert [n["kind"] for n in notes] == ["newer_version_exists"]
+    assert notes[0]["doc_ids"] == [21, 22]
+
+
+def test_keep_future_older_and_draft_when_asked():
+    current = passage(1, version="2.0", effective_date="2025-01-01", rank=1)
+    older = passage(2, version="1.0", effective_date="2023-01-01", rank=2)
+    future = passage(3, version="3.0", effective_date="2027-01-01", rank=3)
+    draft = passage(4, version="2.5", effective_date="2025-06-01", status="draft", rank=4)
+    kept, notes = _resolve_at([current, older, future, draft], TODAY, drop_superseded=False)
+    assert doc_ids(kept) == [1, 2, 3, 4]
+    assert [n["kind"] for n in notes] == ["newer_version_exists", "not_yet_effective"]
+
+
+def test_default_still_drops_outdated_passages():
+    old = passage(21, version="1.0", effective_date="2023-03-01", status="Superseded", rank=1)
+    new = passage(22, version="2.0", effective_date="2026-01-01", status="Current", rank=2)
+    assert _resolve_at([old, new], TODAY)[0] == [new]
+    assert resolve([old, new], drop_superseded=False)[0] == [old, new]
+
+
+def test_kept_older_versions_are_not_compared_for_conflicts():
+    # with drop_superseded=False an older approved version stays in the results,
+    # but conflicts are only checked between each family's CURRENT version
+    import numpy as np
+
+    high = lambda texts: np.full((len(texts), len(texts)), 0.9, dtype=np.float32)  # noqa: E731
+    old = passage(1, family="Travel", version="1.0", effective_date="2023-01-01", rank=1,
+                  text="The dinner allowance is €50 per person.")
+    new = passage(2, family="Travel", version="2.0", effective_date="2025-01-01", rank=2,
+                  text="The dinner allowance is €35 per person.")
+    guide = passage(3, family="Guide", version="1.0", effective_date="2024-01-01", rank=3,
+                    text="The dinner allowance is €35 per person.")
+    kept, notes = _resolve_at([old, new, guide], TODAY, similarity=high, drop_superseded=False)
+    assert doc_ids(kept) == [1, 2, 3]
+    assert [n["kind"] for n in notes] == ["newer_version_exists"]  # no conflict: €50 is from the old version

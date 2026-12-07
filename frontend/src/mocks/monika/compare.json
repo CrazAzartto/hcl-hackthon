@@ -1,0 +1,42 @@
+{
+  "query_id": 120,
+  "doc_a": { "id": 3, "title": "Travel Policy", "version": "1.0" },
+  "doc_b": { "id": 7, "title": "Travel Policy", "version": "2.0" },
+  "rows": [
+    {
+      "section_a": "1. Purpose", "section_b": "1. Purpose", "similarity": 1.0, "change": "same",
+      "text_a": "This policy sets out the rules for business travel and the reimbursement of travel expenses.",
+      "text_b": "This policy sets out the rules for business travel and the reimbursement of travel expenses.",
+      "diff": [{ "op": "equal", "text": "This policy sets out the rules for business travel and the reimbursement of travel expenses." }],
+      "chunk_a": 10, "chunk_b": 38
+    },
+    {
+      "section_a": "4. Claims", "section_b": "4. Claims submission", "similarity": 0.91, "change": "modified",
+      "text_a": "Claims must be submitted within 30 days of trip completion.",
+      "text_b": "Claims must be submitted within 15 days of trip completion.",
+      "diff": [
+        { "op": "equal", "text": "Claims must be submitted within " },
+        { "op": "delete", "text": "30" },
+        { "op": "insert", "text": "15" },
+        { "op": "equal", "text": " days of trip completion." }
+      ],
+      "chunk_a": 12, "chunk_b": 41
+    },
+    {
+      "section_a": null, "section_b": "5. Exceptions", "similarity": 0.0, "change": "added",
+      "text_a": null,
+      "text_b": "Any exception to this policy requires prior written approval from the department head.",
+      "diff": [{ "op": "insert", "text": "Any exception to this policy requires prior written approval from the department head." }],
+      "chunk_a": null, "chunk_b": 44
+    },
+    {
+      "section_a": "6. Per diem", "section_b": null, "similarity": 0.0, "change": "removed",
+      "text_a": "A flat per diem of INR 800 is paid for each travel day.",
+      "text_b": null,
+      "diff": [{ "op": "delete", "text": "A flat per diem of INR 800 is paid for each travel day." }],
+      "chunk_a": 14, "chunk_b": null
+    }
+  ],
+  "summary": "The claim submission deadline was shortened from 30 days (v1.0 §4) to 15 days (v2.0 §4) [A1][B1]. Version 2.0 adds an exceptions clause requiring department-head approval [B2] and removes the flat per diem [A2].",
+  "summary_mode": "llm"
+}

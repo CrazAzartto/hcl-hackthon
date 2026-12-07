@@ -1,0 +1,18 @@
+{
+  "usage": { "questions": 64, "answered": 48, "abstained": 12, "with_conflict": 4, "compare": 6 },
+  "modes": { "llm": 40, "extractive": 8 },
+  "feedback": { "up": 30, "down": 6, "helpful_rate": 0.83 },
+  "latency": { "median_ms": 850, "p95_ms": 2100 },
+  "time_to_answer": { "assisted_median_s": 12, "manual_baseline_median_s": 140 },
+  "offline_eval": {
+    "run_at": "2026-12-07T16:45:00Z",
+    "recall_at_5": 0.92,
+    "mrr": 0.81,
+    "citation_correctness": 0.9,
+    "grounded_accuracy": 0.85,
+    "abstention_precision": 0.9,
+    "abstention_recall": 0.83,
+    "restricted_leak_rate": 0.0,
+    "current_version_rate": 0.95
+  }
+}

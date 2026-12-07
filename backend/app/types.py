@@ -1,4 +1,4 @@
-"""Internal data shapes passed between modules (ARCHITECTURE.md §4.1).
+"""Internal data shapes passed between modules (ARCHITECTURE.md §4.1). Owner: Monika (Member 1 – Backend & System Integration).
 
 Plain dicts (TypedDict) so they serialise straight to JSON and are easy to explain.
 """

@@ -1,0 +1,19 @@
+{
+  "query_id": 122,
+  "status": "abstained",
+  "answer_mode": "abstained",
+  "answer": "The question is too short to answer reliably.",
+  "abstain_reason": "ambiguous_question",
+  "missing_evidence": "Several limits match: the daily meal allowance and the receipt threshold for expense claims.",
+  "clarifying_question": "What is the daily meal limit on business travel?",
+  "citations": [],
+  "confidence": 0.1,
+  "version_notes": [],
+  "conflicts": [],
+  "passages": [
+    { "chunk_id": 47, "doc_id": 7, "doc_title": "Travel Policy", "family": "Travel Policy", "version": "2.0", "status": "approved", "section": "6. Meals and incidentals", "page_start": 4, "score_rrf": 0.0164, "rank": 1 },
+    { "chunk_id": 42, "doc_id": 7, "doc_title": "Travel Policy", "family": "Travel Policy", "version": "2.0", "status": "approved", "section": "4. Claims submission", "page_start": 3, "score_rrf": 0.0161, "rank": 2 }
+  ],
+  "disclaimer": "Document-grounded information, not legal or compliance approval.",
+  "latency_ms": 210
+}

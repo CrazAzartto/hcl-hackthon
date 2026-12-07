@@ -1,4 +1,4 @@
-"""POST /api/search — retrieval only, for evaluation and debugging (§6.9). Owner: Sunny."""
+"""POST /api/search — retrieval only, for evaluation and debugging (§6.9). Owner: Sunny (Member 3 – RAG & AI Question Answering)."""
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
@@ -16,7 +16,7 @@ def search(body: SearchRequest, db: Session = Depends(get_db), user: User = Depe
     passages = retrieval.search(
         db, body.query, user, k=body.k, doc_ids=body.doc_ids, include_superseded=body.include_superseded
     )
-    passages, notes = versions.resolve(passages)
+    passages, notes = versions.resolve(passages, drop_superseded=not body.include_superseded)
     return {
         "passages": passages,
         "version_notes": notes,

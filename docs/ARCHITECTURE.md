@@ -137,15 +137,15 @@ sequenceDiagram
 
 ## 4. Ownership — vertical slices, both do backend + frontend
 
-- **Sunny — "Documents in"**: ingestion & parsers, section detection, chunking, indexing (embeddings + BM25), hybrid retrieval, **access control** (auth, roles, visibility filter), **version awareness** (resolver + conflict detection). UI: app shell, Login, Document library, Upload, Document detail/viewer, Version history. Data: synthetic policy corpus. Eval: retrieval + leakage.
-- **Monika — "Answers out"**: grounded Q&A (prompt, LLM client, extractive fallback, citation validator), evidence gate & **abstention**, **clause comparison**, audit + feedback, metrics. UI: Ask page (answer + citations + source drawer), Compare page, Audit/Review page, Metrics page. Data: labelled question set with reference answers. Eval: citation/grounding/abstention + report + examples.
+- **Sunny — "Documents in"**: ingestion & parsers, section detection, chunking, indexing (embeddings + BM25), hybrid retrieval, **access control** (visibility filter in retrieval + documents), **version awareness** (resolver + conflict detection). UI: app shell, Document library, Upload, Document detail/viewer, Version history. Data: synthetic policy corpus. Eval: retrieval + leakage.
+- **Monika — "Answers out"**: grounded Q&A (prompt, LLM client, extractive fallback, citation validator), evidence gate & **abstention**, **clause comparison**, audit + feedback, metrics, **authentication** (login, JWT, role guards — moved from Sunny). UI: Login + route guards, Ask page (answer + citations + source drawer), Compare page, Audit/Review page, Metrics page. Data: labelled question set with reference answers. Eval: citation/grounding/abstention + report + examples.
 
 ```
 hcl-hackthon/
 ├── backend/app/
 │   ├── main.py, config.py, db.py, models.py, schemas.py       S0 bootstrap (Sunny); later only 1-line additions
-│   ├── auth.py                                                 SUNNY
-│   ├── routers/auth.py, documents.py, search.py                SUNNY
+│   ├── auth.py, routers/auth.py                                MONIKA (moved from Sunny)
+│   ├── routers/documents.py, search.py                         SUNNY
 │   ├── routers/ask.py, compare.py, queries.py, metrics.py      MONIKA
 │   ├── services/parsers.py, sections.py, chunker.py, embeddings.py, bm25_index.py,
 │   │            retrieval.py, access.py, versions.py, ingest.py                  SUNNY
@@ -155,7 +155,8 @@ hcl-hackthon/
 │   └── tests/test_<module>.py                                  owner of module
 ├── frontend/src/
 │   ├── main.tsx, App.tsx, api/client.ts, api/types.ts, components/ui/*, layout/*   S0 (Sunny)
-│   ├── pages/Login, Library, Upload, DocumentDetail, Versions                     SUNNY
+│   ├── pages/Login, auth/AuthContext, auth/guards                                 MONIKA (moved from Sunny)
+│   ├── pages/Library, Upload, DocumentDetail, Versions                            SUNNY
 │   ├── components/docs/DocCard, VersionBadge, StatusBadge, VisibilityBadge, PassageViewer   SUNNY
 │   ├── pages/Ask, Compare, Audit, Metrics                                          MONIKA
 │   ├── components/answer/AnswerCard, CitationChip, SourceDrawer, FlagBanner, AbstainCard, FeedbackBar, DiffTable   MONIKA
@@ -184,7 +185,9 @@ def count_restricted_matches(db, query: str, user: User) -> int   # number only;
 # Passage = {chunk_id, doc_id, doc_title, family, version, effective_date, status,
 #            section, page_start, page_end, text, score_bm25, score_vec, score_rrf, rank}
 # services/versions.py
-def resolve(passages: list[Passage]) -> tuple[list[Passage], list[VersionNote]]
+def resolve(passages: list[Passage], drop_superseded: bool = True) -> tuple[list[Passage], list[VersionNote]]
+#   drop_superseded=False (/search include_superseded): outdated passages kept, still flagged.
+#   Conflict notes come from services/conflicts.py (current versions only).
 # VersionNote = {kind: "superseded_used"|"newer_version_exists"|"unknown_version"|"conflict"|"not_yet_effective",
 #                message, doc_ids, chunk_ids}
 def get_sections(db, doc_id: int, user: User) -> list[Section]   # for comparison; raises Forbidden
@@ -197,7 +200,8 @@ def answer(question: str, passages: list[Passage], notes: list[VersionNote],
 # services/compare.py
 def compare(db, user, doc_a: int, doc_b: int, topic: str | None) -> CompareResult
 # services/audit.py
-def log_query(db, user, question, passages, result, kind="ask") -> int   # returns query_id; stores chunk ids only
+def log_query(db, user, question, passages, result, kind="ask", latency_ms: int | None = None) -> int
+#   kind: "ask" | "compare" | "search"; returns query_id; stores chunk ids only, never passage text
 ```
 S0 creates every function above; Monika's as **stubs** (`answer` returns an extractive answer from passage 1; `compare` returns empty). Each owner replaces only their own bodies.
 
@@ -237,7 +241,7 @@ Base `http://localhost:8000/api`. JWT on everything except `/auth/login`, `/heal
 ```json
 { "error": { "code": "VALIDATION_ERROR", "message": "file type must be pdf, docx or txt", "details": [{"field": "file"}] } }
 ```
-Codes: `VALIDATION_ERROR` 422, `UNAUTHORIZED` 401, `FORBIDDEN` 403, `NOT_FOUND` 404, `CONFLICT` 409 (duplicate file), `UNPROCESSABLE_DOCUMENT` 422 (no extractable text), `INTERNAL` 500. LLM failure is never an error → `answer_mode: "extractive"`.
+Codes: `VALIDATION_ERROR` 422, `UNAUTHORIZED` 401, `FORBIDDEN` 403, `NOT_FOUND` 404, `CONFLICT` 409 (duplicate file), `UNPROCESSABLE_DOCUMENT` 422 (no extractable text), `RATE_LIMITED` 429 (5 failed logins per username+client in 5 min), `INTERNAL` 500. LLM failure is never an error → `answer_mode: "extractive"`.
 
 ### 6.1 `POST /auth/login` → `{ "access_token": "...", "token_type": "bearer", "user": {"id":1,"username":"emp1","role":"employee"} }` · `GET /auth/me` → `{"id":1,"username":"emp1","role":"employee"}`
 ### 6.2 `GET /health` → `{ "status":"ok", "db":"ok", "llm":"configured|disabled", "embedding_model":"loaded|fallback|not_loaded", "documents": 12, "chunks": 340 }`
@@ -349,8 +353,8 @@ Rules: if the new doc is approved **and already effective (effective_date ≤ to
 7. Supersede: only when the new doc is approved and `effective_date ≤ today`: same `family`, approved, older effective date → mark old `superseded`. Future-dated versions never supersede the current one.
 
 ### 7.2 Retrieval (Sunny, FR-02/04/07)
-1. **Access filter first**: candidate chunks = docs whose `visibility ∈ allowed_visibilities(user)`. Restricted chunks never enter scoring, prompt, response or log text. Count of filtered *relevant* restricted chunks (BM25 > 0) is returned as a number for the `restricted_only` abstention.
-2. BM25 top-20 + cosine top-20 → **RRF**: `score = Σ 1/(60 + rank)` → top-k (8).
+1. **Access filter first**: candidate chunks = docs whose `visibility ∈ allowed_visibilities(user)`. Restricted chunks never enter scoring, prompt, response or log text. Count of filtered *relevant* restricted chunks is returned as a number for the `restricted_only` abstention — a hidden chunk counts when its BM25 score is > 0 **and ≥ the best visible chunk's BM25 score** (otherwise generic words like "policy" would make every question look restricted).
+2. BM25 top-20 + cosine top-20 → **RRF**: `score = Σ 1/(60 + rank)` → top-k (8). When `include_superseded` is false, the top-k is filled with non-superseded passages and up to 3 superseded passages that outranked the last current one are **appended after them** (ranks k+1…) so the resolver can write the `newer_version_exists` note and then drop them.
 3. **Version resolver**: group passages by family; prefer `approved` + `effective_date ≤ today` + latest; superseded passages are dropped unless `include_superseded` (compare) but produce a `newer_version_exists` note; `unknown` status → `unknown_version` note; future effective date → `not_yet_effective`.
 4. **Conflict detector** (simple, explainable): among top-5 passages from **different** current documents with cosine ≥ 0.6 to each other, extract numbers + units (`\d+ (days|hours|%|₹|INR|USD)`) — same unit, different value → `conflict` note.
 
@@ -364,6 +368,7 @@ Rules: if the new doc is approved **and already effective (effective_date ≤ to
 
 ### 7.4 Comparison (Monika, FR-05)
 `get_sections` for both docs (access-checked) → align sections by section number, else by embedding similarity ≥ 0.6 → classify `same` (ratio > 0.98) / `modified` / `added` / `removed` → word diff via `difflib.SequenceMatcher` → summary: LLM with rows as numbered evidence (same citation rules, `[A#]/[B#]`) or rule summary ("§4 modified: '30' → '15'"). Topic given → keep rows whose sections match the topic by `search()` within each doc.
+As built (Member 4): alignment order = same number + heading → same heading (renumbered) → same number with related wording (renamed) → similarity ≥ 0.6; chunk overlap is removed before diffing; `same` also requires that no changed word contains a digit (a "30" → "15" edit is never hidden); identical ids → 422; summary is rule-based with `[A#]/[B#]` = row number; every compare is audit-logged (`kind="compare"`).
 
 ### 7.5 Audit (Monika, FR-08)
 Every ask/compare logs question, passage chunk ids + ranks, answer, mode, citations, notes, latency, model. Feedback attaches to query. Reviewers can replay: passage ids point to exact chunk text + document version → reproducible.
@@ -372,7 +377,9 @@ Every ask/compare logs question, passage chunk ids + ranks, answer, mode, citati
 
 ## 8. Security & privacy
 - **Pre-retrieval access filtering** (strongest guarantee: restricted text never reaches the LLM, response or log). Leak test set in evaluation (target 0 %).
-- JWT HS256 8 h, bcrypt, role dependencies; admin-only upload/patch/delete; auditor/admin for audit + metrics.
+- JWT HS256 8 h (claims sub, role, iat, exp), bcrypt, role dependencies; the role used for checks always comes from the DB, never the token; admin-only upload/patch/delete; auditor/admin for audit + metrics.
+- Login hardening: same error for unknown user and wrong password, dummy bcrypt check for unknown users (no timing leak), 5 failures per username+client in 5 min → 429, warning at startup if `JWT_SECRET` is weak.
+- Frontend: token in sessionStorage; `RequireAuth`/`RequireRole` route guards (UI only); session verified with `GET /auth/me` on load; auto sign-out at token expiry; any 401 → `/login?reason=expired&from=<page>`.
 - Prompt-injection defence: passages are delimited and labelled as data; LLM output only becomes text (no tool calls); citation validator rejects unsupported sentences.
 - Upload hardening: extension + magic-byte check, 10 MB cap, files stored under random names in `backend/uploads/` (gitignored), never executed.
 - Secrets in `.env`; CORS restricted; parameterised SQL via SQLAlchemy; pagination caps.

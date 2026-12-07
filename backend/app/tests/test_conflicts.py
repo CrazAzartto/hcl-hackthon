@@ -319,3 +319,48 @@ def test_resolve_reports_conflict_between_current_documents_after_version_notes(
 def test_constants_match_architecture():
     assert conflicts.TOP_K == 5
     assert conflicts.MIN_COSINE == 0.6
+
+
+# ------------------------------------------------------------------ end to end with the QA service
+QA_QUESTION = "What is the maximum dinner allowance per person on a business trip in France?"
+
+
+def _qa_passages():
+    policy = passage(2, POLICY_MEALS, rank=1, family="NX-FIN-002", title="Travel and Expense Policy",
+                     version="3.0", effective_date="2026-01-01", status="Current", section="5. Meals")
+    guide = passage(3, GUIDE_FAQ, rank=2, family="NX-FIN-003", title="Business Travel Booking Guide",
+                    version="1.1", effective_date="2024-05-01", status="Current", section="4. FAQ")
+    return policy, guide
+
+
+@pytest.mark.parametrize("mode", ["embeddings_disabled", "embeddings_enabled"])
+def test_conflict_reaches_qa_as_answered_with_conflict(monkeypatch, mode):
+    from app.services import qa
+
+    if mode == "embeddings_enabled":
+        monkeypatch.setattr(embeddings, "available", lambda: True)
+        monkeypatch.setattr(embeddings, "encode", lambda texts: np.ones((len(texts), 4), np.float32))
+    policy, guide = _qa_passages()
+    kept, notes = _resolve_at([policy, guide], TODAY)  # default similarity: real embedding path
+    result = qa.answer(QA_QUESTION, kept, notes)
+    assert result["status"] == "answered_with_conflict"
+    assert result["conflicts"] and set(result["conflicts"][0]["chunk_ids"]) == {policy["chunk_id"], guide["chunk_id"]}
+    cited = {c["chunk_id"] for c in result["citations"]}
+    assert {policy["chunk_id"], guide["chunk_id"]} <= cited  # both sides cited, never merged
+
+
+def test_embeddings_say_unrelated_so_qa_answers_without_conflict(monkeypatch):
+    from app.services import qa
+
+    def encode(texts):
+        vecs = np.zeros((len(texts), 4), np.float32)
+        for i in range(len(texts)):
+            vecs[i, i % 4] = 1.0  # orthogonal: cosine 0
+        return vecs
+
+    monkeypatch.setattr(embeddings, "available", lambda: True)
+    monkeypatch.setattr(embeddings, "encode", encode)
+    policy, guide = _qa_passages()
+    kept, notes = _resolve_at([policy, guide], TODAY)
+    assert only_conflicts(notes) == []
+    assert qa.answer(QA_QUESTION, kept, notes)["status"] == "answered"

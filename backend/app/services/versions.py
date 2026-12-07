@@ -1,4 +1,4 @@
-"""Version resolver (FR-04, ARCHITECTURE §7.2 step 3) + section access for comparison.
+"""Version resolver (FR-04, ARCHITECTURE §7.2 step 3) + section access for comparison. Owner: Nisarg (Member 4 – Version Management & Compliance).
 
 Conflict detection (§7.2 step 4) lives in services/conflicts.py; resolve() appends its
 ``conflict`` notes after the version notes.
@@ -28,6 +28,11 @@ Family has NO current version among the passages (nothing better to fall back on
 
 Kept passages are returned unchanged (same dicts, same ``rank`` values), ordered by
 ``rank``. Notes are ordered by the best rank of the passages they describe.
+
+``drop_superseded=False`` (``/search`` with ``include_superseded``): nothing is dropped —
+the passages listed as "dropped" above are kept — but the same notes are produced, so the
+caller still sees which version is current. Conflicts are still only checked between
+each family's current version.
 
 Status values
 -------------
@@ -66,14 +71,21 @@ def normalise_status(raw: str | None) -> str:
     return _STATUS_ALIASES.get((raw or "").strip().lower(), "unknown")
 
 
-def resolve(passages: list[Passage]) -> tuple[list[Passage], list[VersionNote]]:
-    """Prefer each family's current approved version and explain what was set aside."""
-    return _resolve_at(passages, date.today())
+def resolve(passages: list[Passage], drop_superseded: bool = True) -> tuple[list[Passage], list[VersionNote]]:
+    """Prefer each family's current approved version and explain what was set aside.
+
+    ``drop_superseded=False`` keeps outdated passages (still flagged) — used by /search
+    when the caller asks for superseded versions too.
+    """
+    return _resolve_at(passages, date.today(), drop_superseded=drop_superseded)
 
 
 # ---------------------------------------------------------------- internals
 def _resolve_at(
-    passages: list[Passage], today: date, similarity: conflicts.SimilarityFn | None = None
+    passages: list[Passage],
+    today: date,
+    similarity: conflicts.SimilarityFn | None = None,
+    drop_superseded: bool = True,
 ) -> tuple[list[Passage], list[VersionNote]]:
     """resolve() with an explicit "today" (and optional similarity function) for tests."""
     ordered = sorted(passages, key=lambda p: (p["rank"], p["chunk_id"]))
@@ -83,23 +95,27 @@ def _resolve_at(
         families.setdefault(_family_key(p), []).append(p)
 
     kept_ids: set[int] = set()
+    current_doc_ids: set[int] = set()
     notes: list[tuple[int, int, VersionNote]] = []  # (best rank, tie-break, note)
     for family_passages in families.values():
-        kept, family_notes = _resolve_family(family_passages, today)
+        kept, family_notes, current_id = _resolve_family(family_passages, today, drop_superseded)
         kept_ids.update(p["chunk_id"] for p in kept)
         notes.extend(family_notes)
+        if current_id is not None:
+            current_doc_ids.add(current_id)
 
     kept = [p for p in ordered if p["chunk_id"] in kept_ids]
     notes.sort(key=lambda item: (item[0], item[1]))
-    # Conflict detection (§7.2 step 4) only looks at current documents. Among the kept
-    # passages, the eligible ones are exactly each family's current version (older
-    # eligible versions were dropped above).
-    current = [p for p in kept if _is_eligible(p, today)]
+    # Conflict detection (§7.2 step 4) only looks at each family's current version.
+    current = [p for p in kept if p["doc_id"] in current_doc_ids]
     conflict_notes = conflicts.detect_conflicts(current, similarity=similarity)
     return kept, [note for _, _, note in notes] + conflict_notes
 
 
-def _resolve_family(passages: list[Passage], today: date) -> tuple[list[Passage], list[tuple[int, int, VersionNote]]]:
+def _resolve_family(
+    passages: list[Passage], today: date, drop: bool = True
+) -> tuple[list[Passage], list[tuple[int, int, VersionNote]], int | None]:
+    """(kept passages, notes, current doc id) for one family."""
     docs: dict[int, list[Passage]] = {}
     for p in passages:  # already in rank order
         docs.setdefault(p["doc_id"], []).append(p)
@@ -127,6 +143,8 @@ def _resolve_family(passages: list[Passage], today: date) -> tuple[list[Passage]
             note("unknown_version", _unknown_message(doc), [doc_id])
         elif status == "approved" and eff is not None and eff > today:
             if current is not None:
+                if not drop:
+                    kept.extend(ps)
                 note("not_yet_effective",
                      f"{_label(doc)} takes effect on {eff.isoformat()} and is not in force yet; "
                      f"{_label(current)} (effective {current['effective_date']}) applies until then.",
@@ -137,6 +155,8 @@ def _resolve_family(passages: list[Passage], today: date) -> tuple[list[Passage]
                      f"{_label(doc)} takes effect on {eff.isoformat()} and is not in force yet.", [doc_id])
         elif current is not None:
             # superseded, older approved, or draft: the current version wins.
+            if not drop:
+                kept.extend(ps)
             if status != "draft":
                 note("newer_version_exists",
                      f"{_label(doc)} ({_describe_status(doc)}) also matches; "
@@ -149,7 +169,7 @@ def _resolve_family(passages: list[Passage], today: date) -> tuple[list[Passage]
                      f"{_label(doc)} is superseded and no current approved version of "
                      f"{doc['family'] or doc['doc_title']} was retrieved; this text may be outdated.",
                      [doc_id])
-    return kept, notes
+    return kept, notes, current_id
 
 
 def _family_key(p: Passage) -> str:

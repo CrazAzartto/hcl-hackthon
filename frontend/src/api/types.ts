@@ -1,3 +1,4 @@
+// Owner: Satya (Member 5 – Frontend, Evaluation & Documentation)
 // TypeScript mirror of docs/ARCHITECTURE.md §6 (API contract).
 // Change only together with the contract.
 
@@ -17,6 +18,7 @@ export type ErrorCode =
   | "NOT_FOUND"
   | "CONFLICT"
   | "UNPROCESSABLE_DOCUMENT"
+  | "RATE_LIMITED"
   | "INTERNAL";
 
 // ---------- 6.1 Auth ----------
@@ -40,7 +42,7 @@ export interface Health {
   status: "ok" | string;
   db: "ok" | string;
   llm: "configured" | "disabled";
-  embedding_model: "loaded" | "fallback";
+  embedding_model: "loaded" | "fallback" | "not_loaded";
   documents: number;
   chunks: number;
 }

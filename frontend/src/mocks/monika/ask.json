@@ -1,0 +1,23 @@
+{
+  "query_id": 118,
+  "status": "answered",
+  "answer_mode": "llm",
+  "answer": "Travel expense claims must be submitted within 15 days of trip completion [S1]. Claims filed after this window need written approval from the department head [S1]. Itemised receipts are required for any expense above INR 500 [S2].",
+  "citations": [
+    { "marker": "S1", "chunk_id": 41, "doc_id": 7, "doc_title": "Travel Policy", "version": "2.0", "effective_date": "2025-04-01", "section": "4. Claims submission", "page": 3, "quote": "Claims must be submitted within 15 days of trip completion.", "valid": true },
+    { "marker": "S2", "chunk_id": 42, "doc_id": 7, "doc_title": "Travel Policy", "version": "2.0", "effective_date": "2025-04-01", "section": "4. Claims submission", "page": 3, "quote": "All claims must include itemised receipts for expenses above INR 500", "valid": true }
+  ],
+  "confidence": 0.86,
+  "version_notes": [
+    { "kind": "newer_version_exists", "message": "Travel Policy v1.0 said 30 days but is superseded by v2.0 (effective 2025-04-01).", "doc_ids": [3, 7], "chunk_ids": [12, 41] }
+  ],
+  "conflicts": [],
+  "passages": [
+    { "chunk_id": 41, "doc_id": 7, "doc_title": "Travel Policy", "family": "Travel Policy", "version": "2.0", "status": "approved", "section": "4. Claims submission", "page_start": 3, "score_rrf": 0.0325, "rank": 1 },
+    { "chunk_id": 42, "doc_id": 7, "doc_title": "Travel Policy", "family": "Travel Policy", "version": "2.0", "status": "approved", "section": "4. Claims submission", "page_start": 3, "score_rrf": 0.0318, "rank": 2 },
+    { "chunk_id": 51, "doc_id": 9, "doc_title": "Expense SOP", "family": "Expense SOP", "version": "1.2", "status": "approved", "section": "2. Submitting a claim", "page_start": null, "score_rrf": 0.0301, "rank": 3 },
+    { "chunk_id": 44, "doc_id": 7, "doc_title": "Travel Policy", "family": "Travel Policy", "version": "2.0", "status": "approved", "section": "5. Exceptions", "page_start": 4, "score_rrf": 0.0287, "rank": 4 }
+  ],
+  "disclaimer": "Document-grounded information, not legal or compliance approval.",
+  "latency_ms": 920
+}
