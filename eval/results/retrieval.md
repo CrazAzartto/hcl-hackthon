@@ -1,15 +1,15 @@
 # Retrieval & leakage evaluation
 
-Run at 2026-12-07T08:13:14+00:00.
+Run at 2026-12-07T09:06:43+00:00.
 
 ## Retrieval
 
 | Metric | Value |
 |---|---|
 | questions | 44 |
-| recall_at_1 | 0.795 |
+| recall_at_1 | 0.886 |
 | recall_at_5 | 1.0 |
-| mrr | 0.874 |
+| mrr | 0.93 |
 | current_version_rate | 1.0 |
 
 ### Failure examples
