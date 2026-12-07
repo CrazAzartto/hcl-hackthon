@@ -14,8 +14,8 @@ class Settings(BaseSettings):
     jwt_expire_hours: int = 8
 
     groq_api_key: str = ""
-    groq_model: str = "llama-3.3-70b-versatile"
-    groq_fallback_model: str = "llama-3.1-8b-instant"
+    groq_model: str = "openai/gpt-oss-120b"
+    groq_fallback_model: str = "openai/gpt-oss-20b"
     llm_timeout_s: float = 8.0
 
     frontend_origin: str = "http://localhost:5173"

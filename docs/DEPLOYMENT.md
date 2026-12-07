@@ -28,7 +28,7 @@ Demo users (seeded automatically): `emp1 / emp123` (employee), `aud1 / aud123` (
 ## Limits (say these honestly)
 - **Keyword retrieval only (BM25).** MiniLM + PyTorch are far over Vercel's function size limit, so
   `DISABLE_EMBEDDINGS=true` and the root `requirements.txt` omits sentence-transformers. Local runs keep hybrid retrieval.
-- **LLM off until `GROQ_API_KEY` is set** → answers are extractive ("Closest matching text").
+- **LLM on (Groq gpt-oss).** If Groq fails or no answer sentence passes the citation check, the answer falls back to extractive ("Closest matching text").
 - **Cold start** takes a few seconds. Uploaded original files live in `/tmp` (lost); their text/chunks are in
   Postgres. Each warm instance keeps its own in-memory BM25 index, so a new upload appears on other
   instances after they restart.
@@ -46,7 +46,8 @@ Demo users (seeded automatically): `emp1 / emp123` (employee), `aud1 / aud123` (
 | `MODELS_CACHE` | `/tmp/models_cache` | unused while embeddings are off |
 | `LLM_TIMEOUT_S` | `8` | |
 | `FRONTEND_ORIGIN` | `https://policylens-web-neon.vercel.app` | CORS — must equal the web app URL exactly |
-| `GROQ_API_KEY` | *(optional)* | from console.groq.com → enables LLM answers |
+| `GROQ_API_KEY` | *(optional, set)* | from console.groq.com → enables LLM answers |
+| `GROQ_MODEL` / `GROQ_FALLBACK_MODEL` | `openai/gpt-oss-120b` / `openai/gpt-oss-20b` | Llama 3.x models were shut down by Groq (2026-08-16) |
 
 ### `policylens-web` (frontend, build time — redeploy after changing)
 | Variable | Value |

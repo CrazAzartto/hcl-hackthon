@@ -25,6 +25,8 @@ TEMPERATURE = 0
 MAX_TOKENS = 300
 RETRY_DELAY_S = 1.0
 _RETRYABLE = {429, 500, 502, 503, 504}
+REASONING_PREFIXES = ("openai/gpt-oss",)  # Groq's current production models (Llama 3.x shut down 2026-08)
+REASONING_EXTRA_TOKENS = 1024
 
 
 class LLMUnavailable(Exception):
@@ -39,11 +41,21 @@ def is_enabled() -> bool:
     return settings.llm_enabled
 
 
+def _payload(model: str, messages: list[dict], max_tokens: int) -> dict:
+    body = {"model": model, "messages": messages, "temperature": TEMPERATURE, "max_tokens": max_tokens}
+    if model.startswith(REASONING_PREFIXES):
+        # Reasoning models spend hidden "thinking" tokens from the same budget before the answer.
+        # Keep the thinking short and give it room, or the visible answer comes back empty.
+        body["reasoning_effort"] = "low"
+        body["max_tokens"] = max_tokens + REASONING_EXTRA_TOKENS
+    return body
+
+
 def _post(model: str, messages: list[dict], max_tokens: int) -> httpx.Response:
     return httpx.post(
         GROQ_URL,
         headers={"Authorization": f"Bearer {settings.groq_api_key.strip()}"},
-        json={"model": model, "messages": messages, "temperature": TEMPERATURE, "max_tokens": max_tokens},
+        json=_payload(model, messages, max_tokens),
         timeout=settings.llm_timeout_s,
     )
 
@@ -58,10 +70,14 @@ def _try_model(model: str, messages: list[dict], max_tokens: int) -> str | None:
             return None
         if response.status_code == 200:
             try:
-                return response.json()["choices"][0]["message"]["content"] or ""
+                content = response.json()["choices"][0]["message"]["content"] or ""
             except (ValueError, KeyError, IndexError, TypeError):
                 log.warning("LLM %s returned an unexpected body", model)
                 return None
+            if not content.strip():
+                log.warning("LLM %s returned an empty answer", model)
+                return None
+            return content
         if response.status_code in (401, 403):
             log.warning("LLM rejected the API key (HTTP %s)", response.status_code)
             raise _GiveUp()
