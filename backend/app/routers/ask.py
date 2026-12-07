@@ -8,7 +8,7 @@ import time
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from app.auth import get_current_user
+from app.auth import check_llm_rate, get_current_user
 from app.db import get_db
 from app.errors import ApiError
 from app.models import User
@@ -30,6 +30,7 @@ def ask(body: AskRequest, db: Session = Depends(get_db), user: User = Depends(ge
     question = body.question.strip()
     if not question:
         raise ApiError(422, "VALIDATION_ERROR", "question: must not be blank", [{"field": "question"}])
+    check_llm_rate(user)
     passages = retrieval.search(db, question, user, doc_ids=body.doc_ids)
     filtered = retrieval.count_restricted_matches(db, question, user)
     passages, notes = versions.resolve(passages)

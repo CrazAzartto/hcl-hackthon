@@ -102,6 +102,7 @@ def prepare_env(mode: str, embeddings: str) -> None:
     os.environ["UPLOAD_DIR"] = str(Path(tmp, "uploads"))
     os.environ["JWT_SECRET"] = "eval-secret-that-is-at-least-32-bytes-long"
     os.environ["AUTO_SEED"] = "false"
+    os.environ["ASK_RATE_PER_MIN"] = "0"  # the eval asks ~60 questions in a row
     os.environ["DISABLE_EMBEDDINGS"] = "false" if embeddings == "on" else "true"
     os.environ.setdefault("MODELS_CACHE", str(ROOT / "backend" / "models_cache"))
     if mode == "extractive":

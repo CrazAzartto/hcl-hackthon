@@ -48,12 +48,13 @@ export function CompareResult({
 
   return (
     <div className="space-y-4">
-      <Card className="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4">
+      {/* Stacked A / B on narrow screens (an arrow left dangling at a line end reads badly), one row from lg up. */}
+      <Card className="flex flex-col gap-3 px-5 py-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-4">
         <DocHeading side="A" doc={response.doc_a} status={statusOf(response.doc_a.id)} />
-        <ArrowRight className="h-4 w-4 shrink-0 text-ink-muted" aria-label="compared with" />
+        <ArrowRight className="hidden h-4 w-4 shrink-0 text-ink-muted lg:block" aria-label="compared with" />
         <DocHeading side="B" doc={response.doc_b} status={statusOf(response.doc_b.id)} />
         {topic && (
-          <Badge tone="neutral" className="md:ml-auto">
+          <Badge tone="neutral" className="self-start lg:ml-auto lg:self-auto">
             <Tag className="h-3 w-3" aria-hidden /> Topic: {topic}
           </Badge>
         )}

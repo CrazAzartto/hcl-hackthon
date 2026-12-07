@@ -35,7 +35,7 @@ export function OfflineEvalTable({ evalResults }: { evalResults: Metrics["offlin
           Last run {formatDateTime(evalResults.run_at)} on the labelled question set.
         </p>
       )}
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full min-w-[560px] text-left text-sm">
           <thead className="border-b border-border bg-slate-50 text-xs font-medium uppercase tracking-wide text-ink-muted">
             <tr>

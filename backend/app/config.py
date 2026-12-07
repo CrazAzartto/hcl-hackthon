@@ -17,6 +17,10 @@ class Settings(BaseSettings):
     groq_model: str = "openai/gpt-oss-120b"
     groq_fallback_model: str = "openai/gpt-oss-20b"
     llm_timeout_s: float = 8.0
+    # Per-user calls per minute to LLM-backed endpoints (/ask, /compare); 0 = no limit (tests, eval).
+    ask_rate_per_min: int = 20
+    # If set, the "admin" demo account's password is reset to this on start-up (deployments).
+    admin_password: str = ""
 
     frontend_origin: str = "http://localhost:5173"
     upload_dir: str = "./uploads"

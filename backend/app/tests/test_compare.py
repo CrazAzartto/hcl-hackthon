@@ -161,3 +161,11 @@ def test_invalid_llm_summary_falls_back_to_rule(client, corpus, monkeypatch):
         v1, v2 = _doc_id(db, "Travel Policy", "1.0"), _doc_id(db, "Travel Policy", "2.0")
         result = compare_service.compare(db, _user(db, "admin"), v1, v2, None)
     assert result["summary_mode"] == "rule" and "'30' → '15'" in result["summary"]
+
+
+def test_validate_summary_accepts_grouped_markers_and_section_refs():
+    labels = {"A1": "Claims must be submitted within 30 days.", "B1": "Claims must be submitted within 15 days."}
+    reply = ("In §4 the claim deadline in v2.0 is 15 days instead of 30 [A1, B1]. "
+             "It also now takes 45 days [ B1 ].")
+    kept = compare_service.validate_summary(reply, labels)
+    assert kept == "In §4 the claim deadline in v2.0 is 15 days instead of 30 [A1, B1]."  # 45 is not in B1 → dropped

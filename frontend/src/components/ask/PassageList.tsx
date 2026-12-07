@@ -24,7 +24,7 @@ export function PassageList({ passages, onOpen }: { passages: Passage[]; onOpen:
         Retrieved passages ({passages.length})
       </button>
       {open && (
-        <div id={panelId} className="mt-3 overflow-x-auto rounded border border-border">
+        <div id={panelId} className="relative mt-3 overflow-x-auto rounded border border-border">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-border bg-slate-50 text-xs font-medium uppercase tracking-wide text-ink-muted">
               <tr>

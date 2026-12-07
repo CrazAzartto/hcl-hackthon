@@ -50,12 +50,12 @@ export function AppShell() {
   return (
     <div className="flex min-h-screen">
       {/* Sidebar */}
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-surface md:flex">
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-border bg-surface md:flex">
         <div className="flex h-14 items-center gap-2 border-b border-border px-5">
           <FileSearch className="h-5 w-5 text-primary" aria-hidden />
           <span className="text-base font-semibold tracking-tight text-ink">PolicyLens</span>
         </div>
-        <nav aria-label="Main" className="flex-1 space-y-0.5 p-3">
+        <nav aria-label="Main" className="flex-1 space-y-0.5 overflow-y-auto p-3">
           {items.map((item) => (
             <SideLink key={item.to} item={item} />
           ))}
