@@ -75,12 +75,15 @@ def seed_if_empty() -> bool:
 
     from app.db import init_db
 
-    init_db()
     is_pg = engine.dialect.name == "postgresql"
     with engine.connect() as lock:
         if is_pg:
+            # Lock BEFORE creating tables: two cold-starting instances racing on CREATE TABLE
+            # fail with a duplicate pg_type error.
             lock.execute(text("SELECT pg_advisory_lock(:k)"), {"k": SEED_LOCK_ID})
+            lock.commit()
         try:
+            init_db()
             with SessionLocal() as db:
                 if db.query(User).count():
                     return False
