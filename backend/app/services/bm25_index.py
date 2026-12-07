@@ -1,12 +1,16 @@
-"""In-memory BM25 index over all chunks (ARCHITECTURE §7.2). Owner: Sunny.
+"""In-memory search index over all chunks: BM25 (keywords) + embedding matrix (meaning). Owner: Sunny.
 
 Built lazily on first search and rebuilt after any upload/delete (invalidate()). At policy-library
 scale (thousands of chunks) a full rebuild takes milliseconds, so no incremental index is needed.
+The index holds ALL chunks; retrieval applies the access filter BEFORE looking at any score.
 """
 import re
 import threading
 
+import numpy as np
 from rank_bm25 import BM25Okapi
+
+from app.services import embeddings
 
 _TOKEN = re.compile(r"[a-z0-9]+(?:[.,][0-9]+)*")
 _STOP = {
@@ -16,25 +20,35 @@ _STOP = {
 }
 
 _lock = threading.Lock()
-_index: "Bm25Index | None" = None
+_index: "ChunkIndex | None" = None
 
 
 def tokenize(text: str) -> list[str]:
-    """Lowercase, alphanumeric tokens; numbers kept whole ("2,000", "1.5"); stop words removed."""
+    """Lowercase, alphanumeric tokens; numbers kept whole ("2,000" -> "2000", "1.5"); stop words removed."""
     tokens = [t.replace(",", "") for t in _TOKEN.findall(text.lower())]
     return [t for t in tokens if t not in _STOP]
 
 
-class Bm25Index:
-    def __init__(self, chunk_ids: list[int], texts: list[str]):
-        self.chunk_ids = chunk_ids
-        self.position = {cid: i for i, cid in enumerate(chunk_ids)}
+class ChunkIndex:
+    def __init__(self, chunk_ids: list[int], texts: list[str], vectors: np.ndarray):
+        self.chunk_ids = np.array(chunk_ids, dtype=np.int64)
         self.bm25 = BM25Okapi([tokenize(t) or ["_empty_"] for t in texts]) if texts else None
+        self.vectors = vectors  # (n, 384), rows of zeros when no embedding
 
-    def scores(self, query: str) -> list[float]:
-        if self.bm25 is None:
-            return []
-        return list(self.bm25.get_scores(tokenize(query)))
+    def __len__(self) -> int:
+        return len(self.chunk_ids)
+
+    def bm25_scores(self, query: str) -> np.ndarray:
+        if self.bm25 is None or not tokenize(query):
+            return np.zeros(len(self), dtype=np.float32)
+        return np.asarray(self.bm25.get_scores(tokenize(query)), dtype=np.float32)
+
+    def cosine_scores(self, query: str) -> np.ndarray | None:
+        """None when embeddings are unavailable (BM25-only fallback)."""
+        if not len(self) or not embeddings.available() or not self.vectors.any():
+            return None
+        q = embeddings.encode([query])[0]
+        return self.vectors @ q  # vectors are L2-normalised → dot product = cosine
 
 
 def invalidate() -> None:
@@ -43,18 +57,21 @@ def invalidate() -> None:
         _index = None
 
 
-def get_index(db) -> Bm25Index:
-    """Index over ALL chunks; callers filter by visibility before using scores."""
+def get_index(db) -> ChunkIndex:
     global _index
     with _lock:
         if _index is None:
             from app.models import Chunk, Document
 
             rows = (
-                db.query(Chunk.id, Chunk.section, Chunk.text, Document.title)
+                db.query(Chunk.id, Chunk.section, Chunk.text, Chunk.embedding, Document.title)
                 .join(Document, Chunk.document_id == Document.id)
                 .order_by(Chunk.id)
                 .all()
             )
-            _index = Bm25Index([r.id for r in rows], [f"{r.title} {r.section} {r.text}" for r in rows])
+            vectors = (
+                np.vstack([embeddings.from_blob(r.embedding) for r in rows])
+                if rows else np.zeros((0, embeddings.DIM), dtype=np.float32)
+            )
+            _index = ChunkIndex([r.id for r in rows], [f"{r.title} {r.section} {r.text}" for r in rows], vectors)
         return _index
