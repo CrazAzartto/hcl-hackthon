@@ -3,6 +3,7 @@
 S0: read endpoints work on whatever is in the DB; upload/patch/delete land in S2/S8.
 """
 from datetime import date
+from pathlib import Path
 from typing import Literal
 
 from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
@@ -13,8 +14,9 @@ from app.config import settings
 from app.db import get_db
 from app.errors import ApiError, Forbidden, NotFound
 from app.models import Document, User
-from app.schemas import (ChunkList, ChunkOut, DocumentCreated, DocumentDetail, DocumentList, FamilyOut,
-                         FamilyVersion, SectionInfo)
+from app.schemas import (ChunkList, ChunkOut, DocumentCreated, DocumentDetail, DocumentList, DocumentOut,
+                         DocumentPatch, FamilyOut, FamilyVersion, SectionInfo)
+from app.services import bm25_index
 from app.services.access import allowed_visibilities, can_view
 from app.services.ingest import IngestMeta, ingest_bytes
 
@@ -116,11 +118,31 @@ def list_families(db: Session = Depends(get_db), user: User = Depends(get_curren
     return [FamilyOut(family=f, versions=v) for f, v in families.items()]
 
 
-@router.patch("/documents/{doc_id}")
-def patch_document(doc_id: int, user: User = Depends(require_role("admin"))):
-    raise ApiError(501, "NOT_IMPLEMENTED", "lands in S8")
+@router.patch("/documents/{doc_id}", response_model=DocumentOut)
+def patch_document(
+    doc_id: int, body: DocumentPatch, db: Session = Depends(get_db), user: User = Depends(require_role("admin"))
+):
+    """Admin correction of metadata (e.g. mark superseded, change visibility). Unset fields are left alone."""
+    doc = db.get(Document, doc_id)
+    if doc is None:
+        raise NotFound("document")
+    changes = body.model_dump(exclude_unset=True)
+    if not changes:
+        raise ApiError(422, "VALIDATION_ERROR", "nothing to update")
+    for field_name, value in changes.items():
+        setattr(doc, field_name, value)
+    db.commit()
+    bm25_index.invalidate()  # title / visibility are part of the index and the access filter
+    return to_out(doc)
 
 
 @router.delete("/documents/{doc_id}", status_code=204)
-def delete_document(doc_id: int, user: User = Depends(require_role("admin"))):
-    raise ApiError(501, "NOT_IMPLEMENTED", "lands in S8")
+def delete_document(doc_id: int, db: Session = Depends(get_db), user: User = Depends(require_role("admin"))):
+    doc = db.get(Document, doc_id)
+    if doc is None:
+        raise NotFound("document")
+    stored = Path(settings.upload_dir) / doc.stored_name
+    db.delete(doc)  # chunks cascade; audit rows keep their chunk ids for the record
+    db.commit()
+    stored.unlink(missing_ok=True)
+    bm25_index.invalidate()
