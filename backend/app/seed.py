@@ -1,9 +1,9 @@
-"""Reset the database, create demo users and ingest both corpora. Run from backend/: python -m app.seed
+"""Reset the database, create demo users and ingest the corpus. Run from backend/: python -m app.seed
 
-Corpora:
-  1. data/corpus/ + data/corpus_manifest.json      — our 12 synthetic docs (restricted, conflict, injection, unknown version)
-  2. data/sample_documents/ + data/sample_documents_src/*.md headers — 32 Nexora docs (MIT sample data)
-Documents are ingested oldest effective date first, so the supersede rule marks old versions correctly.
+Corpus: data/corpus/ + data/corpus_manifest.json — our 12 synthetic docs (ARCHITECTURE §9: versions,
+conflict, restricted, injection, unknown version, future-dated version). Generate it first with
+python data/make_corpus.py. Documents are ingested oldest effective date first, so the supersede
+rule marks old versions correctly.
 """
 import json
 import shutil
@@ -18,7 +18,6 @@ from app.services.ingest import IngestMeta, ingest_bytes
 
 DEMO_USERS = [("emp1", "emp123", "employee"), ("aud1", "aud123", "auditor"), ("admin", "admin123", "admin")]
 DATA = Path(__file__).resolve().parents[2] / "data"
-SAMPLE_STATUS = {"current": "approved", "superseded": "superseded", "draft": "draft"}
 
 
 def reset_db() -> None:
@@ -55,42 +54,8 @@ def our_corpus() -> list[tuple[Path, IngestMeta]]:
     return items
 
 
-def _front_matter(md: Path) -> dict:
-    text = md.read_text(encoding="utf-8")
-    if not text.startswith("---"):
-        return {}
-    header = text.split("---", 2)[1]
-    meta = {}
-    for line in header.strip().splitlines():
-        if ":" in line:
-            key, value = line.split(":", 1)
-            meta[key.strip()] = value.strip()
-    return meta
-
-
-def sample_corpus() -> list[tuple[Path, IngestMeta]]:
-    src = DATA / "sample_documents_src"
-    if not src.exists():
-        return []
-    items = []
-    for md in sorted(src.glob("*.md")):
-        meta = _front_matter(md)
-        path = DATA / "sample_documents" / meta.get("file", "")
-        if not meta.get("file") or not path.exists():
-            continue
-        items.append((path, IngestMeta(
-            title=meta.get("title"),
-            family=meta.get("doc_id") or meta.get("title"),  # versions of one policy share a doc_id
-            version=meta.get("version"),
-            effective_date=_date(meta.get("effective_date")),
-            status=SAMPLE_STATUS.get(meta.get("status", "").lower(), "approved"),
-            visibility="internal",
-        )))
-    return items
-
-
 def ingest_all(db, admin_id: int) -> None:
-    items = our_corpus() + sample_corpus()
+    items = our_corpus()
     items.sort(key=lambda it: (it[1].effective_date is None, it[1].effective_date or date.max))
     for path, meta in items:
         result = ingest_bytes(db, path.read_bytes(), path.name, meta, admin_id)
