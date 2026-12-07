@@ -308,16 +308,17 @@ export interface Metrics {
   modes: { llm: number; extractive: number };
   feedback: { up: number; down: number; helpful_rate: number };
   latency: { median_ms: number; p95_ms: number };
-  time_to_answer: { assisted_median_s: number; manual_baseline_median_s: number };
+  time_to_answer: { assisted_median_s: number; manual_baseline_median_s: number | null };
   offline_eval: {
     run_at: string;
-    recall_at_5: number;
-    mrr: number;
-    citation_correctness: number;
-    grounded_accuracy: number;
-    abstention_precision: number;
-    abstention_recall: number;
-    restricted_leak_rate: number;
-    current_version_rate: number;
+    recall_at_1?: number | null;
+    recall_at_5: number | null;
+    mrr: number | null;
+    citation_correctness: number | null;
+    grounded_accuracy: number | null;
+    abstention_precision: number | null;
+    abstention_recall: number | null;
+    restricted_leak_rate: number | null;
+    current_version_rate: number | null;
   } | null;
 }

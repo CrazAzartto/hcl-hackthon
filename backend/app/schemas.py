@@ -310,3 +310,55 @@ class QueryDetail(BaseModel):
     latency_ms: int | None = None
     model: str | None = None
     feedback: list[FeedbackOut] = []
+
+
+# ---------- 6.15 metrics ----------
+class UsageMetrics(BaseModel):
+    questions: int
+    answered: int  # status answered OR answered_with_conflict
+    abstained: int
+    with_conflict: int
+    compare: int
+
+
+class ModeMetrics(BaseModel):
+    llm: int
+    extractive: int
+
+
+class FeedbackMetrics(BaseModel):
+    up: int
+    down: int
+    helpful_rate: float
+
+
+class LatencyMetrics(BaseModel):
+    median_ms: int
+    p95_ms: int
+
+
+class TimeToAnswer(BaseModel):
+    assisted_median_s: float
+    manual_baseline_median_s: float | None = None  # null until data/manual_baseline.json has a median
+
+
+class OfflineEval(BaseModel):
+    """Merged eval/results/retrieval.json + answers.json; a field is null when its file/key is missing."""
+    run_at: str | None = None
+    recall_at_5: float | None = None
+    mrr: float | None = None
+    citation_correctness: float | None = None
+    grounded_accuracy: float | None = None
+    abstention_precision: float | None = None
+    abstention_recall: float | None = None
+    restricted_leak_rate: float | None = None
+    current_version_rate: float | None = None
+
+
+class MetricsResponse(BaseModel):
+    usage: UsageMetrics
+    modes: ModeMetrics
+    feedback: FeedbackMetrics
+    latency: LatencyMetrics
+    time_to_answer: TimeToAnswer
+    offline_eval: OfflineEval | None = None  # null when neither eval results file exists
